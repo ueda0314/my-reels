@@ -1,0 +1,191 @@
+{
+  "template": "ranking",
+  "title": "スマホ周辺グッズ 買う前にチェック",
+  "set": "shop",
+  "answer": "スマホスタンド",
+  "scenes": [
+    {
+      "id": "hook",
+      "say": "スマホの便利グッズ、買う前に見るべきポイントは？",
+      "head": [
+        "スマホ便利グッズ",
+        "買う前にチェック"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "phone",
+          "at": "center",
+          "size": 1.3
+        },
+        {
+          "do": "label",
+          "text": "保存してね",
+          "to": "phone",
+          "color": "y",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "id": "rank3",
+      "say": "3位は充電ケーブル。持っているスマホの端子に合うか、使いたい場所まで届く長さか確認してみて。",
+      "head": [
+        "3位",
+        "充電ケーブル"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "phone",
+          "at": "center",
+          "size": 1.3
+        },
+        {
+          "do": "label",
+          "text": "端子・長さ",
+          "to": "phone",
+          "color": "y",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "id": "rank2",
+      "say": "2位はモバイルバッテリー。持ち歩くなら、重さやサイズ、対応している充電方式を見て選ぼう。",
+      "head": [
+        "2位",
+        "モバイルバッテリー"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "box",
+          "at": "center",
+          "size": 1.3
+        },
+        {
+          "do": "label",
+          "text": "重さ・サイズ",
+          "to": "box",
+          "color": "y",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "say": "机でスマホをよく使う人に、おすすめなのは？",
+      "head": [
+        "1位は？"
+      ],
+      "hl": 0,
+      "acts": [
+        {
+          "do": "show",
+          "item": "phone",
+          "at": "center"
+        },
+        {
+          "do": "count",
+          "sec": 2
+        }
+      ]
+    },
+    {
+      "id": "rank1",
+      "say": "1位はスマホスタンド。動画を見るときや作業中に使うなら、角度やケースを付けたまま置けるかをチェック。",
+      "head": [
+        "1位",
+        "スマホスタンド"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "phone",
+          "at": "center",
+          "size": 1.3
+        },
+        {
+          "do": "label",
+          "text": "角度・対応サイズ",
+          "to": "phone",
+          "color": "y",
+          "on": 1
+        }
+      ],
+      "hlOn": "スマホスタンド"
+    },
+    {
+      "id": "end",
+      "say": "ネットで買うときは、最後に支払総額や返品条件も確認してね。気になるグッズを保存しておこう。",
+      "head": [
+        "買う前に",
+        "条件も確認"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "card",
+          "at": "center",
+          "size": 1.3
+        },
+        {
+          "do": "label",
+          "text": "返品条件",
+          "to": "card",
+          "color": "y",
+          "on": 1
+        }
+      ]
+    }
+  ],
+  "citation": {
+    "say": "ネット通販の確認ポイントは消費者庁の資料を参考にしました。",
+    "text": "消費者庁 ネット通販の最終確認画面",
+    "note": "順位は編集上のおすすめ順。特定商品の性能比較ではありません。",
+    "urls": [
+      "https://www.caa.go.jp/publication/pamphlet/assets/consumer_transaction_cms203_250116_03.pdf"
+    ]
+  },
+  "caption": "スマホ周辺グッズを選ぶ前に保存！\n使う場面や対応機種、購入条件をチェック。順位は編集上のおすすめ順です。",
+  "hashtags": [
+    "スマホグッズ",
+    "便利グッズ",
+    "商品選び"
+  ],
+  "thumb": {
+    "q": [
+      "スマホ便利グッズ",
+      "買う前にチェック"
+    ],
+    "t": 2,
+    "tag": "便利グッズ",
+    "stamp": "保存版"
+  }
+}
