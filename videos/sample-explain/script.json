@@ -1,0 +1,168 @@
+{
+ "template": "explain",
+ "title": "ジャムは、多いほど売れる？",
+ "set": "shop",
+ "bgm": "calm",
+ "voice": { "speaker": 13, "name": "青山龍星", "speed": 1.12 },
+ "answer": "6種類のほうが売れた",
+ "cast": {
+  "clerk": { "shirt": "#d64545", "hair": "#2a211d", "style": "bun" },
+  "guest": { "shirt": "#2a9d8f", "hair": "#5b3a26" }
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "say": "「選択肢は多いほどいい」を、揺るがした実験がある。",
+   "head": [ "選択肢は", "多いほどいい？" ],
+   "hl": 1,
+   "cam": "front",
+   "acts": [
+    { "do": "show", "item": "guest", "at": "center", "on": 0, "pose": "think" },
+    { "do": "show", "item": "jar", "id": "j1", "at": "frontleft", "color": "#c1121f", "on": 0.1 },
+    { "do": "show", "item": "jar", "id": "j2", "at": "frontright", "color": "#e9a23b", "on": 0.3 },
+    { "do": "say", "who": "guest", "text": "どれにしよう…", "on": "揺るがした" }
+   ]
+  },
+  {
+   "id": "setup",
+   "say": "2000年に発表された実験。高級スーパーの試食コーナーに、ジャムを並べます。",
+   "head": [ "2000年", "ジャムの実験" ],
+   "hl": 1,
+   "cam": [ "left", "right" ],
+   "acts": [
+    { "do": "show", "item": "clerk", "at": "right", "from": "right", "on": 0.1 },
+    { "do": "show", "item": "table", "at": "frontleft", "on": "高級スーパー", "size": 0.9 },
+    {
+     "do": "show",
+     "item": "jar",
+     "id": "a",
+     "at": [-0.8, 0.57, 0.8 ],
+     "color": "#c1121f",
+     "size": 0.6,
+     "on": "ジャムを"
+    },
+    {
+     "do": "show",
+     "item": "jar",
+     "id": "b",
+     "at": [ -0.53, 0.57, 0.8 ],
+     "color": "#e9a23b",
+     "size": 0.6,
+     "on": "ジャムを",
+     "wait": 0.15
+    },
+    {
+     "do": "show",
+     "item": "jar",
+     "id": "c",
+     "at": [ -0.26, 0.57, 0.8 ],
+     "color": "#7b2cbf",
+     "size": 0.6,
+     "on": "ジャムを",
+     "wait": 0.3
+    },
+    { "do": "gesture", "who": "clerk", "pose": "cheer", "on": "並べます" }
+   ]
+  },
+  {
+   "id": "cond",
+   "set": "stage",
+   "say": "24種類を並べる時間と、6種類だけの時間を作りました。",
+   "head": [ "2つの条件で", "比べる" ],
+   "hl": 1,
+   "cam": "front",
+   "acts": [
+    { "do": "grid", "item": "jar", "id": "many", "n": 24, "per": 4, "at": "left", "size": 0.5, "step": 0.2, "gap": 0.03, "color": "#c1121f", "on": 0 },
+    { "do": "label", "text": "24種類", "to": "many", "color": "red", "on": 0.3 },
+    { "do": "grid", "item": "jar", "id": "few", "n": 6, "per": 3, "at": "right", "size": 0.5, "step": 0.22, "gap": 0.05, "color": "#e9a23b", "on": "6種類" },
+    { "do": "label", "text": "6種類", "to": "few", "color": "teal", "on": "6種類", "wait": 0.2 }
+   ]
+  },
+  {
+   "id": "predict",
+   "set": "shop",
+   "say": "普通なら、種類が多いほど、好みの味が見つかって、よく売れるはず。",
+   "head": [ "予想", "多いほど売れる" ],
+   "hl": 1,
+   "cam": "right",
+   "acts": [
+    { "do": "show", "item": "guest", "at": "left", "from": "left", "on": 0 },
+    { "do": "show", "item": "clerk", "at": "right", "on": 0.2 },
+    { "do": "say", "who": "guest", "text": "これ好き！", "on": "好みの味" },
+    { "do": "gesture", "who": "guest", "pose": "cheer", "on": "好みの味" },
+    { "do": "gesture", "who": "clerk", "pose": "nod", "on": "よく売れる" }
+   ]
+  },
+  {
+   "id": "result",
+   "set": "stage",
+   "say": "ところが実際は、立ち寄った人のうち、買ったのは、24種類で3%。6種類では、30%でした。",
+   "head": [ "実際は", "6種類のほうが売れた" ],
+   "hl": 1,
+   "hlOn": "6種類では",
+   "cam": [ "front", "near" ],
+   "acts": [
+    { "do": "show", "item": "guest", "at": "center", "on": 0, "pose": "point" },
+    { "do": "label", "text": "立ち寄った人のうち、\n買った割合", "to": "guest", "color": "w", "on": "立ち寄った" },
+    { "do": "hide", "item": "guest", "on": "買ったのは", "wait": 0.5 },
+    {
+     "do": "bars",
+     "on": "24種類",
+     "gap": 2.0,
+     "bars": [
+      { "label": "24種類", "value": 3, "text": "3%", "cls": "red" },
+      { "label": "6種類", "value": 30, "text": "30%", "cls": "teal" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "set": "lab",
+   "say": "ただし2010年。50の実験をまとめて分析すると、多さの影響は、平均すると、ほぼゼロでした。",
+   "head": [ "50の実験をまとめると", "影響は ほぼゼロ" ],
+   "hl": 1,
+   "hlOn": "ほぼゼロ",
+   "cam": [ "left", "near" ],
+   "acts": [
+    { "do": "show", "item": "clerk", "at": "left", "on": 0, "pose": "idle" },
+    { "do": "grid", "item": "book", "id": "papers", "n": 20, "per": 4, "at": "right", "size": 0.42, "step": 0.2, "gap": 0.05, "on": "50の実験" },
+    { "do": "label", "text": "50の実験", "to": "papers", "color": "blue", "on": "50の実験" },
+    { "do": "gesture", "who": "clerk", "pose": "think", "on": "分析" },
+    { "do": "gesture", "who": "clerk", "pose": "shrug", "on": "ほぼゼロ" },
+    { "do": "say", "who": "clerk", "text": "差がない…？", "on": "ほぼゼロ" }
+   ]
+  },
+  {
+   "id": "end",
+   "set": "shop",
+   "say": "あなたは、たくさんから選びたい？それとも、少ないほうが選びやすい？",
+   "head": [ "あなたは", "どっち派？" ],
+   "hl": 1,
+   "cam": [ "front", "near" ],
+   "acts": [
+    { "do": "show", "item": "guest", "at": "center", "on": 0, "pose": "point" },
+    { "do": "label", "text": "たくさん", "to": "left", "color": "red", "up": 0.9, "on": "たくさん" },
+    { "do": "label", "text": "少なめ", "to": "right", "color": "teal", "up": 0.9, "on": "少ない" },
+    { "do": "gesture", "who": "guest", "pose": "think", "on": "それとも" }
+   ]
+  }
+ ],
+ "citation": {
+  "say": "出典は、アイエンガーとレッパー、2000年。まとめの分析は、2010年です。",
+  "text": "Iyengar & Lepper (2000) JPSP 79(6), 995–1006. doi:10.1037/0022-3514.79.6.995<br>Scheibehenne et al. (2010) J Consumer Research 37(3), 409–425. doi:10.1086/651235",
+  "note": "※24種類は145人中4人、6種類は104人中31人が購入。",
+  "urls": [ "https://doi.org/10.1037/0022-3514.79.6.995", "https://doi.org/10.1086/651235" ]
+ },
+ "outro": {
+  "say": "ほかの実験も、見てみてください。",
+  "head": [ "ほかの実験も", "見てみる" ]
+ },
+ "caption": "選択肢は、多いほどいい？🍓\n\nジャムを24種類並べたときと、6種類だけのとき。売れたのはどっちだったのか。\nその後、50の実験をまとめた分析では、影響は平均するとほぼゼロでした。\n\nあなたは、たくさんから選びたい派？少ないほうがいい派？",
+ "hashtags": [ "心理学", "実験", "選択肢", "行動経済学", "豆知識" ],
+ "thumb": {
+  "q": [ "ジャム24種類と", "6種類", "売れたのは？" ],
+  "t": 12.5,
+  "tag": "2000年の実験"
+ }
+}

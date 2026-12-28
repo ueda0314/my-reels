@@ -1,0 +1,33 @@
+name: voice-samples
+
+# 声の聞き比べ。Actions → voice-samples → Run workflow で動かすと、Releases の「voice-samples」に mp3 を置く
+on:
+  workflow_dispatch:
+    inputs:
+      speakers:
+        description: "VOICEVOX の話者番号（カンマ区切り）。空なら、よく使われる6人"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports: ["50021:50021"]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SPEAKERS: ${{ inputs.speakers }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: for i in $(seq 1 60); do curl -sf localhost:50021/version && exit 0; sleep 2; done; exit 1
+      - run: |
+          python3 pipeline/voice_samples.py samples "$SPEAKERS" | tee list.txt
+          cat list.txt >> "$GITHUB_STEP_SUMMARY"
+          gh release delete voice-samples --yes --cleanup-tag 2>/dev/null || true
+          gh release create voice-samples samples/*.mp3 --title "声の聞き比べ" --notes-file list.txt --prerelease

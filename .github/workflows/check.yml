@@ -1,0 +1,63 @@
+name: check
+
+# Instagram・YouTube・Threads・TikTok・Facebook ページの接続テスト（投稿はしない）。Instagram 以外は Secrets が登録されているときだけ確かめる
+# Actions タブ → check → Run workflow で、いつでも確認できる
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Instagram connection
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 -I pipeline/ig.py check
+      - name: Check YouTube connection
+        if: always()
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+        run: |
+          [ -n "$YT_REFRESH_TOKEN" ] || { echo "YouTube の Secrets は未登録（スキップ）"; exit 0; }
+          python3 -I pipeline/yt.py check
+      - name: Check Threads connection
+        if: always()
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          [ -n "$THREADS_ACCESS_TOKEN" ] || { echo "Threads の Secrets は未登録（スキップ）"; exit 0; }
+          python3 -I pipeline/threads.py check
+      - name: Check TikTok connection
+        if: always()
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          TIKTOK_SECRET_WRITER: ${{ secrets.TIKTOK_SECRET_WRITER || secrets.GH_SECRETS_TOKEN }}
+        run: |
+          [ -n "$TIKTOK_REFRESH_TOKEN" ] || { echo "TikTok の Secrets は未登録（スキップ）"; exit 0; }
+          # TikTok はつなぐたびにリフレッシュトークンを新しくし、古いものはやがて使えなくなる。確認のときも新しい方を保存する
+          umask 077
+          export TIKTOK_NEW_REFRESH_FILE="$RUNNER_TEMP/tiktok_refresh"
+          python3 -I pipeline/tiktok.py check
+          bash pipeline/tiktok_save_token.sh "$TIKTOK_NEW_REFRESH_FILE"
+      - name: Check Facebook Page connection
+        if: always()
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          [ -n "$FB_PAGE_TOKEN" ] || { echo "Facebook の Secrets は未登録（スキップ）"; exit 0; }
+          python3 -I pipeline/fb.py check

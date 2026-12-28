@@ -1,0 +1,63 @@
+{
+  "template": "quiz",
+  "title": "この料理、なーんだ？",
+  "set": "kitchen",
+  "answer": "カレカレ",
+  "voice": { "speaker": 3, "name": "ずんだもん" },
+  "scenes": [
+    { "id": "hook", "say": "この材料でできる料理、何か分かるのだ？", "head": ["この料理", "なーんだ？"], "hl": 1, "cam": "front",
+      "acts": [
+        { "do": "show", "item": "beef", "at": "row", "on": 0 },
+        { "do": "show", "item": "peanut", "at": "row", "on": 0.25 },
+        { "do": "show", "item": "annatto", "at": "row", "on": 0.5 },
+        { "do": "show", "item": "bananaflower", "at": "row", "on": 0.75 },
+        { "do": "stir", "on": 0.2, "sec": 2.6 } ] },
+    { "id": "meat", "say": "まずは、牛のしっぽ。やわらかくなるまで、じっくり煮込むのだ。", "head": ["材料1", "牛テール"], "hl": 1, "cam": ["near", "left"],
+      "acts": [
+        { "do": "drop", "item": "beef", "count": 3, "on": "牛のしっぽ", "color": "#c9987a" },
+        { "do": "stir", "on": "じっくり", "sec": 1.8 } ] },
+    { "id": "peanut", "say": "次は、ピーナッツ。細かくひいて入れる、味の決め手なのだ。", "head": ["材料2", "ピーナッツ"], "hl": 1, "cam": ["right", "near"],
+      "acts": [
+        { "do": "drop", "item": "peanut", "count": 3, "on": "ピーナッツ", "color": "#c58f52" },
+        { "do": "label", "text": "味の決め手！", "to": "pot", "color": "y", "on": "味の決め手" } ] },
+    { "id": "color", "say": "この赤い実は、アナトー。スープを、オレンジ色に染めるのだ。", "head": ["材料3", "アナトー"], "hl": 1, "cam": ["near", "high"],
+      "acts": [
+        { "do": "show", "item": "annatto", "at": "center", "on": 0, "size": 1.25 },
+        { "do": "hide", "item": "annatto", "on": "スープ" },
+        { "do": "drop", "item": "annatto", "on": "スープ", "hold": 0.15, "color": "#e07a2a" },
+        { "do": "stir", "on": "オレンジ色", "sec": 1.6 } ] },
+    { "id": "veg", "say": "野菜もたっぷり。なんと、バナナのつぼみまで入れるのだ。", "head": ["材料4", "バナナのつぼみ"], "hl": 1, "hlOn": "バナナ", "cam": ["left", "front"],
+      "acts": [
+        { "do": "drop", "item": ["eggplant", "beans", "greens"], "count": 3, "gap": 0.3, "hold": 0.3, "on": 0.1 },
+        { "do": "show", "item": "bananaflower", "at": "center", "on": "バナナ", "size": 1.2 },
+        { "do": "move", "item": "bananaflower", "to": "right", "on": "入れる" } ] },
+    { "id": "think", "say": "さあ、この料理の名前は？ヒントは、フィリピンの料理。同じ言葉を、二回くり返すのだ。", "head": ["料理の名前は？"], "hl": 0, "cam": ["front", "right", "front"],
+      "acts": [
+        { "do": "show", "item": "beef", "at": "row", "on": 0.1 },
+        { "do": "show", "item": "peanut", "at": "row", "on": 0.25 },
+        { "do": "show", "item": "annatto", "at": "row", "on": 0.4 },
+        { "do": "show", "item": "bananaflower", "at": "row", "on": 0.55 },
+        { "do": "label", "text": "ヒント：フィリピン", "to": "pot", "color": "blue", "on": "フィリピン", "sec": 2.4 },
+        { "do": "label", "text": "◯◯◯◯", "to": "pot", "color": "y", "big": true, "on": "二回" },
+        { "do": "count", "sec": 3 } ] },
+    { "id": "answer", "say": "正解は、カレカレ！牛テールと野菜を、ピーナッツのソースで煮込んだ料理なのだ。", "head": ["正解は…", "カレカレ"], "hl": 1, "hlOn": "カレカレ", "cam": ["near", "front"],
+      "acts": [
+        { "do": "reveal", "item": "stew", "on": "カレカレ" },
+        { "do": "label", "text": "ピーナッツのソース", "to": "stew", "color": "y", "on": "ピーナッツ" } ] },
+    { "id": "side", "keep": true, "say": "エビを発酵させた、バゴーンを添えて食べるのだ。", "head": ["そえるもの", "バゴーン"], "hl": 1, "hlOn": "バゴーン", "cam": "right",
+      "acts": [
+        { "do": "move", "item": "stew", "to": "left", "size": 0.95, "on": 0 },
+        { "do": "show", "item": "paste", "at": "right", "size": 1.3, "on": 0.6 },
+        { "do": "label", "text": "エビの発酵ペースト", "to": "paste", "color": "w", "on": "バゴーン" } ] }
+  ],
+  "citation": {
+    "say": "材料は、代表的な例なのだ。",
+    "text": "Asia Society「Kare-Kare (Filipino Beef or Oxtail Stew)」<br>Rappler（フィリピンの報道サイト）のカレカレの記事",
+    "note": "※肉や野菜は、家庭や店によって変わります。入れる順番は動画用の演出です。",
+    "urls": ["https://asiasociety.org/node/2800", "https://www.rappler.com/life-and-style/food-drinks/kare-kare-named-top-best-stews-taste-atlas-2022/"]
+  },
+  "outro": { "say": "次の料理も、当ててみてほしいのだ。", "head": ["次の料理も", "当ててみて"] },
+  "caption": "この料理、なーんだ？🍲\n\n正解は動画の最後で。いくつめの材料で分かったか、コメントで教えてください。",
+  "hashtags": ["料理クイズ", "世界の料理", "フィリピン料理", "クイズ", "豆知識"],
+  "thumb": { "q": ["この料理", "なーんだ？"], "t": 1.6, "tag": "料理クイズ", "stamp": "わかる？" }
+}

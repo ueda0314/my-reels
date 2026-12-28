@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "WebSearch",
+      "Edit(research/trusted_sites.txt)",
+      "Write(research/trusted_sites.txt)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_url.py\""}
+        ]
+      }
+    ]
+  }
+}

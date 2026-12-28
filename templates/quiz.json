@@ -1,0 +1,89 @@
+{
+ "_型": "クイズ: フック → ヒント3〜4つ（1つずつ見せ方を変える） → 考える時間 → 正解 → ひとこと",
+ "template": "quiz",
+ "title": "",
+ "set": "kitchen / room / lab / shop / street / stage",
+ "answer": "答えの言葉",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": "この◯◯、何か分かる？",
+   "head": [ "この◯◯", "なーんだ？" ],
+   "hl": 1,
+   "cam": "front",
+   "acts": [
+    { "do": "show", "item": "部品名", "at": "row", "on": 0 }
+   ]
+  },
+  {
+   "id": "hint1",
+   "say": "ヒント1つめ。",
+   "head": [ "ヒント1", "◯◯" ],
+   "hl": 1,
+   "cam": [ "near", "left" ],
+   "acts": [
+    { "do": "show", "item": "部品名", "at": "center", "on": "言葉" }
+   ]
+  },
+  {
+   "id": "hint2",
+   "say": "ヒント2つめ。",
+   "head": [ "ヒント2", "◯◯" ],
+   "hl": 1,
+   "cam": [ "right", "near" ],
+   "acts": []
+  },
+  {
+   "id": "hint3",
+   "say": "ヒント3つめ。",
+   "head": [ "ヒント3", "◯◯" ],
+   "hl": 1,
+   "cam": "high",
+   "acts": []
+  },
+  {
+   "id": "think",
+   "say": "さあ、答えは？",
+   "head": [ "答えは？" ],
+   "hl": 0,
+   "cam": [ "front", "right" ],
+   "acts": [
+    { "do": "count", "sec": 3 }
+   ]
+  },
+  {
+   "id": "answer",
+   "say": "正解は、◯◯！理由を1文で。",
+   "head": [ "正解は…", "◯◯" ],
+   "hl": 1,
+   "hlOn": "◯◯",
+   "cam": [ "near", "front" ],
+   "acts": [
+    { "do": "reveal", "item": "部品名", "on": "◯◯" }
+   ]
+  },
+  {
+   "id": "extra",
+   "keep": true,
+   "say": "知って得するひとこと。",
+   "head": [ "ちなみに", "◯◯" ],
+   "hl": 1,
+   "cam": "right",
+   "acts": []
+  }
+ ],
+ "citation": {
+  "say": "出典は、◯◯です。",
+  "text": "著者 (年) 題名",
+  "note": "※注意書き",
+  "urls": [ "https://" ]
+ },
+ "caption": "投稿文の1行目（いちばん大事）\n\n続き",
+ "hashtags": [ "タグ" ],
+ "thumb": {
+  "q": [ "問いかけを", "2〜3行で" ],
+  "t": 2,
+  "tag": "上の帯",
+  "stamp": "わかる？"
+ }
+}

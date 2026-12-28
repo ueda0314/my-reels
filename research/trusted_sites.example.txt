@@ -1,0 +1,48 @@
+# 信用できるサイト一覧の見本（追加の候補）
+# research/trusted_sites.txt には、最初から主要なサイトが入っています。ここにあるのは、テーマに合わせて足すときの候補です。
+# 足すときは、自分で開いて確かめてから、GitHub の画面で research/trusted_sites.txt に1行ずつ書き足します。
+
+# ===== 論文を探す・読む =====
+doi.org
+api.crossref.org
+pubmed.ncbi.nlm.nih.gov
+pmc.ncbi.nlm.nih.gov
+eutils.ncbi.nlm.nih.gov
+arxiv.org
+www.jstage.jst.go.jp
+cir.nii.ac.jp
+# 論文誌（よく使うものだけ）
+www.nature.com
+www.science.org
+www.pnas.org
+www.nejm.org
+jamanetwork.com
+www.thelancet.com
+psycnet.apa.org
+journals.sagepub.com
+
+# ===== 日本の公的機関・統計 =====
+www.e-stat.go.jp
+www.stat.go.jp
+www.mhlw.go.jp
+www.caa.go.jp
+www.soumu.go.jp
+www.meti.go.jp
+www.maff.go.jp
+www.jma.go.jp
+www.ndl.go.jp
+
+# ===== 海外の公的機関 =====
+www.who.int
+www.cdc.gov
+www.nih.gov
+www.oecd.org
+data.worldbank.org
+
+# ===== 辞典・百科（編集者がいるもの） =====
+www.britannica.com
+kotobank.jp
+
+# ===== 公式サイト（テーマに合わせて自分で足す例） =====
+# 例: 新製品の話なら、その会社の公式ニュースページ
+# www.example.co.jp

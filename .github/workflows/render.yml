@@ -1,0 +1,101 @@
+name: render
+
+# videos/<slug>/script.json から動画を作る。
+# - プルリクエスト: 台本と映像の自動チェックだけ（数分）。静止画の一覧を「Artifacts」に置く
+# - main に入ったとき: チェックに合格したら動画を作り、Releases に置いて【確認】Issue を出す
+# - 手動: Actions → render → Run workflow で slug を書く（例 sample-quiz）
+on:
+  push:
+    branches: [main]
+    paths: ["videos/*/script.json", "videos/*/items.js"]
+  pull_request:
+    paths: ["videos/**", "video3d/**"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "動画の名前（videos/ の中のフォルダ名）"
+        default: sample-quiz
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    outputs:
+      slugs: ${{ steps.p.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        env:
+          SLUG: ${{ inputs.slug }}
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then s="$SLUG"
+          else
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
+            s=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'videos/*/script.json' 'videos/*/items.js' | cut -d/ -f2 | sort -u | grep -v '^sample-' || true)
+          fi
+          for x in $s; do printf '%s' "$x" | grep -qE '^[a-z0-9_-]+$' || { echo "名前が正しくありません: $x"; exit 1; }; done
+          echo "slugs=$(printf '%s\n' $s | jq -Rcn '[inputs | select(. != "")]')" >> "$GITHUB_OUTPUT"
+
+  video:
+    needs: pick
+    if: needs.pick.outputs.slugs != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(needs.pick.outputs.slugs) }}
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports: ["50021:50021"]
+    env:
+      SLUG: ${{ matrix.slug }}
+      GH_TOKEN: ${{ github.token }}
+      TAG: reel-${{ matrix.slug }}-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: 道具を入れる
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q budoux==0.7.0 numpy pillow
+          cd video3d && npm ci --silent && npm i --no-save --silent playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: VOICEVOX を待つ
+        run: for i in $(seq 1 60); do curl -sf localhost:50021/version && exit 0; sleep 2; done; exit 1
+      - name: チェックだけ（プルリクエスト）
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 pipeline/check_script.py "videos/$SLUG/script.json" | tee -a "$GITHUB_STEP_SUMMARY"; r=${PIPESTATUS[0]}
+          [ "$r" = 0 ] || exit 1
+          cd video3d && python3 tts.py "$SLUG" && { python3 check.py "$SLUG" || r=1; }
+          cat "../videos/$SLUG/out/check.md" >> "$GITHUB_STEP_SUMMARY"; node shot.js "$SLUG" sheet; exit $r
+      - name: 動画を作る
+        if: github.event_name != 'pull_request'
+        run: bash video3d/build.sh "$SLUG"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.slug }}
+          path: |
+            videos/${{ matrix.slug }}/out/*.mp4
+            videos/${{ matrix.slug }}/out/*.jpg
+            videos/${{ matrix.slug }}/out/check.md
+            videos/${{ matrix.slug }}/out/sheet
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: 【確認】Issue を出す
+        if: github.event_name != 'pull_request'
+        run: |
+          d="videos/$SLUG/out"
+          gh release create "$TAG" "$d/$SLUG.mp4" "$d/$SLUG.jpg" "$d/$SLUG.caption.txt" --title "$SLUG" --notes "確認用の動画です。【確認】Issue で /approve したときだけ投稿されます。" --prerelease
+          python3 pipeline/review_issue.py "$SLUG" "$TAG" > body.md
+          gh label create review --color FBCA04 --description "投稿前の確認待ち" --force
+          gh issue create --title "【確認】$SLUG" --label review --body-file body.md
