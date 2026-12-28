@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 【確認】Issue の動画を Instagram にリール投稿し、続けて YouTube ショート・Threads・TikTok など
+# 【確認】Issue の動画を Instagram にリール投稿し、続けて YouTube ショート・Threads・Facebook ページなど
 # Secrets が登録されている SNS にも投稿して、Issue を「投稿済み」にして閉じる。
 #   bash pipeline/post_issue.sh <Issue番号> [予約枠の日付 YYYY-MM-DD]
 # 予約枠の日付を渡すと、完了コメントに <!-- slot: 日付 --> を残す（1日1本の判定に使う）。
@@ -29,7 +29,8 @@ more=$(sed -n '/^---more---$/,$p' more.txt | sed 1d)
 
 gh label create posted --color 0E8A16 --description "投稿済み" --force >/dev/null
 gh label create queued --color 5319E7 --description "予約投稿の待ち行列" --force >/dev/null
-gh issue edit "$issue" --remove-label review --remove-label queued --add-label posted >/dev/null
+gh label create rejected --color CCCCCC --description "見送り" --force >/dev/null
+gh issue edit "$issue" --remove-label review --remove-label queued --remove-label rejected --add-label posted >/dev/null
 note=""
 [ -n "$slot" ] && note=" <!-- slot: $slot -->"
 msg="✅ 投稿しました

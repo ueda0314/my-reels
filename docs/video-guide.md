@@ -34,7 +34,7 @@
 ## 場面の書き方
 
 ```json
-{ "id": "peanut", "say": "次は、ピーナッツ。細かくひいて入れる、味の決め手なのだ。",
+{ "id": "peanut", "say": "次は、ピーナッツ。細かくひいて入れる、味の決め手だよ。",
   "head": ["材料2", "ピーナッツ"], "hl": 1, "cam": ["right", "near"],
   "acts": [ { "do": "drop", "item": "peanut", "count": 3, "on": "ピーナッツ", "color": "#c58f52" },
             { "do": "label", "text": "味の決め手！", "to": "pot", "color": "y", "on": "味の決め手" } ] }

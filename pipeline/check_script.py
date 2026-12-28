@@ -60,6 +60,8 @@ def check(path):
         cnt = [i for i, x in enumerate(ids) if "count" in acts[x]]; rev = [i for i, x in enumerate(ids) if "reveal" in acts[x]]
         if not ans: bad.append("クイズには answer（答え）が必要です")
         if not cnt or not rev or rev[0] != cnt[-1] + 1: bad.append("クイズは「考える時間（count）」のすぐ次の場面で答え（reveal）を出す")
+        if ans and ans in sp["caption"] + sp["citation"].get("note", "") + " ".join(sp.get("hashtags", [])):
+            bad.append(f"投稿文・注意書き・ハッシュタグに、答え「{ans}」が出ています")
         if ans: bad += [f"場面「{s['id']}」: 答え「{ans}」を先に言っています" for s in sc[: rev[0] if rev else 0] if ans in s["say"] + "".join(s.get("head", []))]
     elif sp["template"] == "explain":
         if "predict" not in ids or "result" not in ids or ids.index("result") != ids.index("predict") + 1:

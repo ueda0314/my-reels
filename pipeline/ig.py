@@ -12,12 +12,12 @@
 """
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
-VERSION = os.environ.get("GRAPH_VERSION", "v22.0")
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
 USER = os.environ.get("IG_USER_ID", "").strip()
 # Instagramログインのトークンは "IG" で始まる → graph.instagram.com
 # システムユーザー / Facebookログインのトークン → graph.facebook.com
 HOST = "graph.instagram.com" if TOKEN.startswith("IG") else "graph.facebook.com"
+VERSION = os.environ.get("GRAPH_VERSION") or ("v22.0" if TOKEN.startswith("IG") else "v27.0")
 AI_LABEL = os.environ.get("AI_LABEL", "").strip() not in ("0", "false", "no")
 
 

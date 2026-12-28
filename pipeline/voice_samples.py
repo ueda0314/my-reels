@@ -8,7 +8,7 @@ TEXT = "この料理、何か分かる？ 材料を1つずつ鍋に入れてい�
 call = lambda path, body=None, m="POST": op.open(urllib.request.Request(URL + path, data=body, method=m, headers={"Content-Type": "application/json"}), timeout=120).read()
 speed = json.load(open("settings.json", encoding="utf-8"))["voice"]["speed"]
 names = {s["id"]: f"{p['name']}（{s['name']}）" for p in json.loads(call("/speakers", m="GET")) for s in p["styles"]}
-ids = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 and sys.argv[2].strip() else [3, 2, 8, 13, 11, 16]
+ids = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 and sys.argv[2].strip() else [8, 14, 2, 3, 13, 11]
 os.makedirs(sys.argv[1], exist_ok=True)
 for n, i in enumerate(ids, 1):
     if i not in names:

@@ -15,7 +15,6 @@
   - Threads の長期トークン: 60日
   - YouTube のリフレッシュトークン: OAuth 同意画面を「本番環境」にすれば、使い続けるかぎり基本的に切れない（「テスト」のままだと7日）
   - Facebook ページのトークン: 期限なし（パスワードを変えたり、アプリの許可を外したりすると無効）
-  - TikTok のリフレッシュトークン: 365日（更新のたびに新しくなることがある）
 
 ---
 
@@ -33,8 +32,8 @@
 1. [Meta for Developers](https://developers.facebook.com/) に Facebook アカウントでログインし、開発者として登録する
 2. [アプリを作成](https://developers.facebook.com/apps/creation/) を開き、名前は `my-reels-post`、ユースケースは **Instagram の「メッセージとコンテンツを管理」**（Manage messaging & content on Instagram）を選ぶ
 3. ビジネスポートフォリオを聞かれたら、自分のものを選ぶ。無ければ**新しく作る**（名前は `my-reels`）。「接続しない」を選ぶと、次の画面の「Unified login」が出ない
-4. アプリの画面でユースケースの「カスタマイズ」→ **API setup with Unified login** を開き、設定（configuration）を1つ作る。権限に `instagram_basic` と `instagram_content_publish` が入っていることを見る。広告（`ads_…`）は使わないので、外せるなら外す
-5. **自分の Instagram を「Instagram テスター」として招待する。** パソコンの Instagram の 設定 → ウェブサイトのアクセス許可 → アプリとウェブサイト → テスターへの招待 で承認する
+4. アプリの画面でユースケースの「カスタマイズ」→ **API setup with Unified login** を開き、設定（configuration）を1つ作る。権限に `instagram_basic` と `instagram_content_publish` が入っていることを見る。メッセージの権限（`instagram_manage_messages`）は必ず入る（このキットは使わない）。広告（`ads_…`）は使わないので、外せるなら外す
+5. **自分の Instagram を「Instagram テスター」として招待する。** 招待するのは手順4と同じ「API setup with Unified login」の画面（トークンを作る所の近く。見つからなければ画面を AI に見せる）。次に、パソコンの Instagram の 設定 → ウェブサイトのアクセス許可 → アプリとウェブサイト → テスターへの招待 で承認する
 6. 戻って **Generate token** を押し、投稿したいアカウント**だけ**を選んで許可し、トークンをコピーする。**1回しか表示されない**ので、そのまま次へ進む
 7. GitHub の Secrets に `IG_ACCESS_TOKEN` として登録する。アカウントの番号は自動で調べるので、ほかには要らない（アカウントが2つ以上あって止まったときだけ、表示された番号を `IG_USER_ID` に登録する）
 8. 接続テストを動かす（Actions → check → Run workflow）
@@ -87,12 +86,13 @@
 1. [Google Cloud Console](https://console.cloud.google.com/) で新しいプロジェクトを作る
 2. 「API とサービス」→「ライブラリ」で **YouTube Data API v3** を有効にする
 3. 「OAuth 同意画面」を作る（User Type: 外部、アプリ名は何でも可）
+   - **先に知っておくこと:** 「アプリを公開」が灰色で押せないという報告が複数ある（2026年10〜11月）。押せないときは無理に進めず、**動画を手で投稿する道**にする
    - 作ったら **「アプリを公開」で「本番環境」にする。** 「テスト」のままだとトークンが7日で切れて投稿が止まる
    - 確認前の警告画面が出るが、自分で使うだけなら「詳細」→「移動」で進めてよい
-4. 「認証情報」→「認証情報を作成」→「OAuth クライアント ID」→ 種類 **デスクトップ アプリ** → クライアント ID とシークレットをメモ
-5. 手元のPCで、リフレッシュトークンを取るスクリプトを動かす（`python3 pipeline/yt.py auth`。キットに入っています。ブラウザが開くので、**投稿したいチャンネルのアカウント**で許可する）
+4. 「認証情報」→「認証情報を作成」→「OAuth クライアント ID」→ 種類 **デスクトップ アプリ** → クライアント ID とシークレットを、**その場で** Secrets の `YT_CLIENT_ID` / `YT_CLIENT_SECRET` に登録する（シークレットは作ったときしか全部見えない。手順5でも使うので、終わるまで画面を閉じない。メモには残さない）
+5. **パソコンで** [`pc-guide.md`](pc-guide.md) のとおりに `yt.py auth` を動かし、**投稿したいチャンネルのアカウント**で許可する
    - スコープは `youtube.upload`（投稿）と `youtube.readonly`（接続テストでチャンネル名を見る）だけにする
-6. Secrets に3つ登録: `YT_CLIENT_ID` / `YT_CLIENT_SECRET` / `YT_REFRESH_TOKEN`
+6. 出てきた文字を、Secrets の `YT_REFRESH_TOKEN` に登録する
 7. 接続テストで「チャンネル: ◯◯」と出れば完了
 
 ### 投稿の中身
@@ -119,12 +119,13 @@ YouTube は 2026年7月に、「テンプレートで作った似た動画の量
 
 ### 手順
 
-1. Meta for Developers で、Instagram と同じかもう1つのアプリに **Threads のユースケース**を追加する
+1. Meta for Developers で、Instagram とは**別に新しいアプリ**を作り、ユースケースは **Threads** を選ぶ
 2. 権限は `threads_basic` と `threads_content_publish`
 3. アプリの役割（Roles）で、自分の Threads アカウントを**テスター**として追加し、Threads アプリ（またはウェブ）の 設定 → アカウント → ウェブサイトのアクセス許可 で招待を承認する
-4. トークンを作る（ダッシュボードの「アクセストークンを生成」や、Graph API エクスプローラーで Threads を選ぶ）。短期トークンなら長期トークン（60日）に交換する
-5. ユーザー ID を調べる: `https://graph.threads.net/v1.0/me?fields=id,username&access_token=<トークン>`
-6. Secrets に2つ登録: `THREADS_USER_ID` / `THREADS_ACCESS_TOKEN`
+4. **先にパソコンの準備をする:** [`pc-guide.md`](pc-guide.md) の1〜3を終わらせておく。次の手順で作るトークンは**1時間で切れることがあり、切れたあとでは長くできない**ため
+5. トークンを作り（アプリの Threads の設定の画面にある「アクセストークンを生成」。見つからなければ画面を AI に見せる）、**すぐに** `threads.py exchange` を動かして60日のものに交換する（命令は pc-guide の4の表）。聞かれる「app secret」は、アプリの設定 → ベーシックの **Threads の** app secret。「もう長いトークンかも」と出て交換できなかったら、作ったトークンをそのまま使う
+6. Secrets に `THREADS_ACCESS_TOKEN` として登録する（ユーザー ID は要らない）。接続テストで「アカウント: ◯◯」と出て、**次の日にもう一度動かしても出れば**完了。次の日に切れていたら、手順5から**新しいトークンで**やり直す
+7. **60日ごとに作り直す。** カレンダーに予定を入れる。自動で延ばしたい人だけ、[Fine-grained トークン](https://github.com/settings/personal-access-tokens/new)を「このリポジトリだけ・Secrets: Read and write」で作り、`GH_SECRETS_TOKEN` として登録する（毎週、自動で延長する）。**リスク:** この鍵が漏れると、Secrets を書きかえられる
 
 ### 投稿の中身
 
@@ -167,33 +168,9 @@ YouTube は 2026年7月に、「テンプレートで作った似た動画の量
 
 ---
 
-## 5. TikTok
+## 5. TikTok（自動投稿には対応していません）
 
-### まず知っておくこと（いちばん制限が強い）
-
-- **API でそのまま「全員に公開」で出すには、TikTok の監査が必要。** 監査前のアプリで投稿すると「自分だけ」に固定され、投稿するアカウントも非公開にしておく必要がある
-- しかも TikTok の規約では、**「自分やチームのアカウントに上げるための道具」は監査に通らない例**として挙がっている。この仕組みはまさにそれなので、**監査は通らない前提で考える**
-- そこで **下書き（inbox）モード**にする: 毎日の投稿のときに、TikTok アプリの受信箱へ動画を「下書き」として送る。スマホに通知が来るので、開いてキャプションを貼り、**「AI生成コンテンツ」をオン**にして投稿する。音楽や表紙もアプリで選べる
-  - 下書きは24時間で5本まで送れる（1日1本なら足りる）
-
-### 手順（1回だけ）
-
-1. [TikTok for Developers](https://developers.tiktok.com/) に TikTok アカウントでログインし、**Manage apps → Connect an app** でアプリを作る（アイコン・説明・利用規約とプライバシーポリシーのURLが求められる）
-2. アプリに **Login Kit** と **Content Posting API** を追加する
-   - Login Kit のプラットフォームは **Desktop**、Redirect URI に `http://127.0.0.1:8765/callback/` を登録する
-   - スコープは `user.info.basic` と `video.upload`
-3. アプリを **審査に出す（Submit for review）**。これは上の「監査」とは別で、本番のアカウントで使うために要る。審査が通るまでは Sandbox に自分のアカウントを Target user として足して試せる
-4. **Client key** と **Client secret** をメモ
-5. 手元のPCで、リフレッシュトークンを取るスクリプトを動かす（`python3 pipeline/tiktok.py auth`。キットに入っています。ブラウザが開くので**投稿したいアカウント**で許可）
-6. Secrets に3つ登録: `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET` / `TIKTOK_REFRESH_TOKEN`
-7. （任意。リスクは choices.md）TikTok はトークンを更新するとき、リフレッシュトークン自体を新しくすることがある。自動で Secrets を書き換えるために、[Fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) を「このリポジトリだけ・Secrets: Read and write」で作り、`TIKTOK_SECRET_WRITER` として登録する。登録しない場合は、トークンが変わったときに Issue に ⚠️ を出し、手で登録し直す
-8. 接続テストで「アカウント: ◯◯」と出れば完了
-
-### 投稿の中身
-
-- 下書きモード: 動画をアップロードして受信箱に送るだけ。キャプションは API で渡せないので、確認 Issue のコメントに **TikTok 用のキャプション**（短め・ハッシュタグ入り）を書き出しておき、スマホでコピーして貼る
-- 監査が通った場合や「自分だけ」で試す場合は直接投稿モードに切り替え、**AIラベル `is_aigc=true`** を付ける
-- リフレッシュトークンは365日で切れる。切れる30日前から ⚠️ を出す
+TikTok の審査の決まりでは、個人だけで使うアプリは受け付けないとされているため（[審査の決まり](https://developers.tiktok.com/docs/en/app-review-guidelines)）、このキットには入れていません。出したいときは、【確認】Issue の動画をスマホに保存し、TikTok アプリから投稿してください（「AI生成コンテンツ」をオンにする）。
 
 ---
 
@@ -203,7 +180,7 @@ YouTube は 2026年7月に、「テンプレートで作った似た動画の量
 - YouTube: `status.containsSyntheticMedia=true`
 - Threads: 本文の最後に AI 作成の表記
 - Facebook: 本文の最後に AI 作成の表記
-- TikTok: 直接投稿は `is_aigc=true`、下書きはアプリで「AI生成コンテンツ」をオン
+- TikTok（手で投稿）: アプリで「AI生成コンテンツ」をオン
 - すでに投稿した動画には後から自動では付かない。アプリから手で付ける（Instagram: 投稿の「…」→「編集」→「AI情報」、YouTube Studio: 動画の詳細 →「改変または合成されたコンテンツ」）
 
 ---
@@ -214,5 +191,4 @@ YouTube は 2026年7月に、「テンプレートで作った似た動画の量
 - YouTube: チャンネル名
 - Threads: アカウント名
 - Facebook: ページ名、トークンの期限
-- TikTok: アカウント名、リフレッシュトークンの残り日数
 - **投稿は絶対にしない**（テストで本番に出してしまう事故を防ぐ）

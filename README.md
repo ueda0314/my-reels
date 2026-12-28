@@ -5,20 +5,38 @@
 
 ## 始め方
 
-1. パソコンで https://claude.ai/code を開く（Claude の有料プランが必要です）
-2. 送る前に、次のとおりに選ぶ
+**用意するもの**
+
+- パソコン
+- GitHub のアカウント（無料）: https://github.com/signup （ユーザー名は誰でも見られるので、本名やメールは入れない）
+- Claude の有料プラン（Codex で使う人は、下の「Codex を使う場合」へ）
+
+言葉がわからないときは、`docs/choices.md` の最初の「言葉の表」を見てください。
+
+**先に置き場所（リポジトリ）を作ります。** あとの「どのリポジトリを許可するか」の画面で、選べるようにするためです。
+
+1. https://github.com/new?name=my-reels&visibility=public を開き、「Add README」をオンにして「Create repository」を押す
+   - **Public のリスク:** 台本・設定・動画が、投稿前でも誰でも見られます。パスワードなどは絶対に書かないでください。Private にすると見られませんが、**SNS への自動投稿は全部使えず、できた動画を手で投稿します**。動画づくりにも、毎月の無料枠の上限があります
+2. https://claude.ai/code を開く（アプリが開いてもかまいません）。送る前に、次のとおりに選ぶ
 
    | 画面に出るもの | 選ぶもの |
    |---|---|
-   | リポジトリ | **No repository**（または Start from scratch） |
-   | 環境 | **Default** |
-   | モード | **Auto**（灰色なら Accept edits） |
-   | モデルなど、ほかのもの | 変えない |
-   | GitHub との連携を聞かれたら | つなぐ。アプリを入れる画面は **Skip** |
+   | GitHub との連携 | 許可の内容を見てからつなぐ |
+   | Claude アプリを入れる画面 | **Only select repositories** → **my-reels** → Install |
+   | リポジトリ（入力欄の近く。無ければフォルダのメニュー →「Repositories」の中） | **my-reels** |
+   | 実行する場所（アプリが開いたとき） | **Cloud**（Local にしない） |
+   | 環境（入力欄の近く） | **Default** |
+   | モード（入力欄の「＋」→「Permission mode」） | **Auto**（灰色なら、モデルを別のものに変えるか、Accept edits） |
+   | ほかのもの | 変えない |
 
-3. **この zip を会話に入れて、「スタート」と送る**
+   アプリを入れる画面が出ず、リポジトリの欄に my-reels も無いときは、https://github.com/apps/claude/installations/new を開いて入れる
 
-**Codex（ChatGPT）を使う場合:** パソコンで zip を展開し、Codex のアプリで中の `reels-kit` フォルダを開いて「スタート」と送ってください。
+3. **この zip を会話に入れて、「スタート」と送る**（入力欄の「＋」から入れるか、入力欄へ引っぱって入れる）
+
+   - **zip が入らないとき:** GitHub の my-reels を開き、「Add file」→「Upload files」に zip を引っぱって入れ、緑の「Commit changes」を押す。そのあと Claude で**新しい会話**を開き、同じように選んで「スタート」と送る
+   - **案内が始まらないとき:** 「reels-kit の zip を展開して、中の START.md のとおりに案内して」と送る
+
+**Codex（ChatGPT）を使う場合:** 先に上の手順1（置き場所を作る）だけをやります。次に zip を展開し（Windows は右クリック →「すべて展開」。ダブルクリックだけでは展開されません）、Codex のアプリで中の `reels-kit` フォルダを開いて「スタート」と送ってください。
 
 **知っておくこと:** Auto は、AI が確認なしで作業を進めるモードです。危ない操作は止める仕組みですが、完全ではありません。1つずつ計画を見てから進めたい人は Plan を選んでください。GitHub との連携では、許可の内容を見てから進めてください。ほかのリスクがある選択は、その場面で AI が説明します。
 

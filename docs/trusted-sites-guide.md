@@ -40,5 +40,5 @@ AIは、読んだページに書いてあることを信じやすい性質があ
 ## 5. 一覧を守る仕組み
 
 - **Claude Code:** `.claude/hooks/check_url.py` が、AI がページを読む前に URL を確かめ、一覧にないサイトなら止めます。一般のウェブ検索は `.claude/settings.json` で使えないようにしています。AI は一覧のファイルを書き換えられません
-- **ウェブ版（claude.ai/code。慣れた人向け・やらなくてよい）:** さらに、環境の設定（Settings → Code → クラウド環境の歯車）で「ネットワークアクセス」を **Limited** にし、「Allowed domains」に一覧と同じドメインを書き、「Allow package managers」のチェックを外した**調べもの用の環境**を作ると、AI が実行するコマンドからも一覧の外に出られなくなります（https://code.claude.com/docs/en/cloud-environments ）
+- **ウェブ版（claude.ai/code。慣れた人向け・やらなくてよい）:** さらに、環境の設定（Settings → Code → クラウド環境の歯車）で「ネットワークアクセス」を **Limited** にし、「Allowed domains」に一覧と同じドメインを書き、「Allow package managers」のチェックを外した**調べもの用の環境**（ふだん使う Default とは別に作る。Default のほうはオンのまま）を作ると、AI が実行するコマンドからも一覧の外に出られなくなります（https://code.claude.com/docs/en/cloud-environments ）
 - **Codex:** クラウド環境の「エージェントのインターネットアクセス」をオンにし、ドメイン一覧を「なし」から始めて一覧のドメインだけを足し、HTTP メソッドを GET・HEAD・OPTIONS に限ります（https://learn.chatgpt.com/docs/cloud/internet-access ）

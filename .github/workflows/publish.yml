@@ -4,10 +4,10 @@ name: publish
 #   /approve … 投稿待ちキューに入れる（毎日、決めた時間帯に1本ずつ daily-post ワークフローが投稿）
 #   /queue   … /approve と同じ。投稿済みの Issue にコメントすると、同じ動画をもう一度キューに入れる
 #   /now     … キューを待たずに今すぐ投稿する
-#   /reject  … 投稿せずに閉じる（キューに入っていれば外す）
-#   /retry youtube（または threads / tiktok / facebook）… 投稿済みの Issue で、その SNS だけ投稿し直す（失敗したときなど）
+#   /reject  … 投稿せずに閉じる（キューに入っていれば外す）。まちがえたときは /queue で戻せる
+#   /retry youtube（または threads / facebook）… 投稿済みの Issue で、その SNS だけ投稿し直す（失敗したときなど）
 #   /retry thumb … 投稿済みの YouTube ショート（Issue に書かれた最後のもの）にサムネだけ設定し直す（動画は上げ直さない）
-# 投稿は Instagram と、Secrets が登録されている他の SNS（YouTube ショート・Threads・TikTok・Facebook ページ）にまとめて行う。
+# 投稿は Instagram と、Secrets が登録されている他の SNS（YouTube ショート・Threads・Facebook ページ）にまとめて行う。
 on:
   issue_comment:
     types: [created]
@@ -27,7 +27,8 @@ jobs:
       github.event.comment.author_association == 'OWNER' &&
       (contains(github.event.issue.labels.*.name, 'review') ||
        contains(github.event.issue.labels.*.name, 'queued') ||
-       contains(github.event.issue.labels.*.name, 'posted')) &&
+       contains(github.event.issue.labels.*.name, 'posted') ||
+       contains(github.event.issue.labels.*.name, 'rejected')) &&
       (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/queue') ||
        startsWith(github.event.comment.body, '/now') || startsWith(github.event.comment.body, '/reject') ||
        startsWith(github.event.comment.body, '/retry'))
@@ -40,6 +41,8 @@ jobs:
       BODY: ${{ github.event.issue.body }}
       POSTED: ${{ contains(github.event.issue.labels.*.name, 'posted') }}
       QUEUED: ${{ contains(github.event.issue.labels.*.name, 'queued') }}
+      REJECTED: ${{ contains(github.event.issue.labels.*.name, 'rejected') }}
+      HAS_IG: ${{ secrets.IG_ACCESS_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +50,11 @@ jobs:
         id: meta
         run: |
           printf '%s' "$BODY" | grep -qE '<!-- reel: slug=[a-z0-9_-]+ tag=[A-Za-z0-9._-]+ -->' || { echo "Issue から動画情報を読めません"; exit 1; }
+          # 付け外しするラベルは、先に全部作っておく（無いラベルを外そうとすると失敗するため）
           gh label create queued --color 5319E7 --description "予約投稿の待ち行列" --force >/dev/null
+          gh label create posted --color 0E8A16 --description "投稿済み" --force >/dev/null
+          gh label create rejected --color CCCCCC --description "見送り" --force >/dev/null
+          gh label create review --color FBCA04 --description "投稿前の確認待ち" --force >/dev/null
           case "$COMMENT" in
             /approve*|/queue*) a=queue ;;
             /now*) a=now ;;
@@ -58,11 +65,23 @@ jobs:
           if [ "$POSTED" = true ] && [ "$QUEUED" != true ]; then
             case "$COMMENT" in /queue*|/now*|/retry*) ;; *) a=ignore ;; esac
           fi
+          # 見送った Issue では、戻す（/queue・/approve）と /now だけ受け付ける
+          if [ "$REJECTED" = true ] && [ "$a" != queue ] && [ "$a" != now ]; then a=ignore; fi
+          # Instagram をつなぐ前は、投稿も予約もしない（毎晩の失敗を防ぐ）
+          if [ "$HAS_IG" != true ] && [ "$REJECTED" = true ] && [ "$a" = queue ]; then
+            gh issue reopen "$ISSUE"
+            gh issue edit "$ISSUE" --remove-label rejected --add-label review
+            gh issue comment "$ISSUE" --body "↩️ 見送りを取り消して、確認待ちに戻しました（まだ Instagram とつながっていないので、投稿待ちには入れていません）。"
+            a=ignore
+          elif [ "$HAS_IG" != true ] && { [ "$a" = queue ] || [ "$a" = now ]; }; then
+            gh issue comment "$ISSUE" --body "ℹ️ まだ Instagram とつながっていないので、投稿待ちに入れませんでした。先にセットアップのステップ5で Secrets に \`IG_ACCESS_TOKEN\` を登録し、そのあともう一度コメントしてください。リポジトリが Private の場合は自動投稿を使えないので、動画を保存して手で投稿してください。"
+            a=ignore
+          fi
           # /retry は投稿済みの Issue だけ
           if [ "$a" = retry ] && [ "$POSTED" != true ]; then a=ignore; fi
-          platforms=$(printf '%s' "$COMMENT" | head -1 | sed -E 's#^/retry##' | tr 'A-Z' 'a-z' | grep -oE 'youtube|threads|tiktok|facebook|thumb' | sort -u | tr '\n' ' ' || true)
+          platforms=$(printf '%s' "$COMMENT" | head -1 | sed -E 's#^/retry##' | tr 'A-Z' 'a-z' | grep -oE 'youtube|threads|facebook|thumb' | sort -u | tr '\n' ' ' || true)
           if [ "$a" = retry ] && [ -z "$platforms" ]; then
-            gh issue comment "$ISSUE" --body "ℹ️ \`/retry youtube\` / \`/retry threads\` / \`/retry tiktok\` のように、やり直す SNS を書いてください。"
+            gh issue comment "$ISSUE" --body "ℹ️ \`/retry youtube\` / \`/retry threads\` / \`/retry facebook\` のように、やり直す SNS を書いてください。"
             a=ignore
           fi
           echo "platforms=$platforms" >> "$GITHUB_OUTPUT"
@@ -77,7 +96,7 @@ jobs:
             exit 0
           fi
           gh issue reopen "$ISSUE" 2>/dev/null || true
-          gh issue edit "$ISSUE" --remove-label review --remove-label posted --add-label queued
+          gh issue edit "$ISSUE" --remove-label review --remove-label posted --remove-label rejected --add-label queued
           again=""; [ "$POSTED" = true ] && again="（再投稿）"
           gh issue comment "$ISSUE" --body "📅 投稿待ちキューに入れました${again}。毎日 $(python3 -I pipeline/reel_queue.py window) に1本ずつ投稿します。 <!-- queued -->"
           when=$(python3 -I pipeline/reel_queue.py eta "$ISSUE")
@@ -102,12 +121,6 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          TIKTOK_SECRET_WRITER: ${{ secrets.TIKTOK_SECRET_WRITER || secrets.GH_SECRETS_TOKEN }}
-          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
-          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           AI_LABEL: ${{ vars.AI_LABEL }}
@@ -126,12 +139,6 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          TIKTOK_SECRET_WRITER: ${{ secrets.TIKTOK_SECRET_WRITER || secrets.GH_SECRETS_TOKEN }}
-          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
-          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           AI_LABEL: ${{ vars.AI_LABEL }}
