@@ -278,7 +278,7 @@
           "do": "show",
           "item": "dryPaste",
           "at": "center",
-          "size": 2.75,
+          "size": 2.25,
           "on": "とろみ",
           "wait": 0.15
         },
@@ -415,14 +415,14 @@
         {
           "do": "hide",
           "item": "flask",
-          "on": "パワーアップ"
+          "on": "使って"
         },
         {
           "do": "reveal",
           "item": "alkalineFull",
           "at": "center",
           "size": 2.4,
-          "on": "パワーアップ",
+          "on": "使って",
           "wait": 0.15
         }
       ]
