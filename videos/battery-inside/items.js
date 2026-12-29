@@ -6,7 +6,7 @@ const copper = mat(0xb76c42, {metalness:.42, roughness:.36});
 const manganese = mat(0x303944, {roughness:.82});
 const separator = mat(0xf6e8b8);
 const steel = mat(0xd1dae0, {metalness:.52, roughness:.4});
-const electrolyte = mat(0x75d8ef, {transparent:true, opacity:.6, roughness:.18});
+const electrolyte = mat(0x279ecb, {transparent:true, opacity:.67, roughness:.18});
 const glass = mat(0xe2f6fa, {transparent:true, opacity:.24, roughness:.12, side:THREE.DoubleSide});
 const gold = mat(0xf6bb36, {metalness:.08, roughness:.32});
 const dark = mat(0x182d43);
@@ -21,7 +21,7 @@ function discStack(g){
 function cell(g){
   lathe([[0,0],[.16,0],[.18,.025],[.18,.43],[.17,.43],[.17,.025],[0,.025]],glass,null,g);
   cyl(.163,.163,.28,electrolyte,V(0,.17,0),g);
-  cyl(.082,.082,.32,mat(0xb4a48d),V(.055,.2,0),g);
+  cyl(.082,.082,.32,mat(0xb4a48d,{transparent:true,opacity:.28,roughness:.5}),V(.055,.2,0),g);
   cyl(.067,.067,.31,manganese,V(.055,.225,0),g);
   cyl(.021,.021,.48,dark,V(.055,.27,0),g);
   cyl(.027,.027,.43,zinc,V(-.105,.25,0),g);
@@ -70,11 +70,22 @@ export default {
   ore(g){const r=seeded(3);for(let i=0;i<9;i++){const a=i*2.4;const o=mesh(new THREE.DodecahedronGeometry(.07+r()*.06,0),manganese,V(Math.sin(a)*.13,.075+r()*.09,Math.cos(a)*.12),g);o.rotation.set(r()*2,r()*2,r()*2);}},
   wetCell(g){cell(g);},
   spillCell(g){const s=new THREE.Group();s.position.set(.035,.04,0);s.rotation.z=-.63;g.add(s);cell(s);ball(.16,electrolyte,V(.28,.013,.06),g,[1.5,.1,.7]);for(let i=0;i<4;i++)ball(.024,electrolyte,V(.23+i*.025,.22-i*.05,.02),g);},
-  starch(g){cyl(.14,.12,.08,mat(0xf7f1dd),V(0,.055,0),g);ball(.123,mat(0xffffff),V(0,.09,0),g,[1,.35,1]);box(.15,.20,.035,.008,mat(0xe3a957),V(0,.19,-.06),g);},
-  dryPaste(g){lathe([[0,0],[.16,0],[.17,.03],[.17,.21],[.16,.21],[.16,.03],[0,.03]],glass,null,g);ball(.157,mat(0xb9dbe0,{roughness:.75}),V(0,.15,0),g,[1,.28,1]);for(let i=0;i<3;i++)tube([[-.11,.17,i*.045-.045],[0,.20,i*.045-.045],[.11,.17,i*.045-.045]],.008,mat(0x91bbcd),g);},
+  starch(g){cyl(.14,.12,.08,mat(0xf7f1dd),V(0,.055,0),g);ball(.123,mat(0xffffff),V(0,.09,0),g,[1,.35,1]);box(.15,.20,.035,.008,mat(0xe3a957),V(0,.19,-.06),g);const p=mesh(new THREE.PlaneGeometry(.13,.06),new THREE.MeshStandardMaterial({map:textTex("デンプン",{w:512,h:256,bg:"#f6d193",fg:"#172b38",size:110})}),V(0,.205,-.04),g);p.castShadow=false;},
+  dryPaste(g){lathe([[0,0],[.16,0],[.17,.03],[.17,.21],[.16,.21],[.16,.03],[0,.03]],glass,null,g);ball(.157,mat(0xd7e9e2,{roughness:.75}),V(0,.15,0),g,[1,.42,1]);for(let i=0;i<3;i++)tube([[-.11,.18,i*.045-.045],[0,.22,i*.045-.045],[.11,.18,i*.045-.045]],.013,mat(0x9cbfb7),g);tube([[.07,.19,.015],[.14,.29,.015],[.25,.43,.015]],.018,steel,g);},
   dryCell(g){fullBattery(g,mat(0x7e4d36));},
-  zincPlate(g){box(.28,.032,.24,.008,zinc,V(0,.024,0),g);box(.28,.032,.24,.008,zinc,V(0,.065,0),g);},
-  zincPowder(g){const r=seeded(7);for(let i=0;i<70;i++){const a=r()*Math.PI*2;const d=Math.sqrt(r())*.18;ball(.018+r()*.018,zinc,V(Math.cos(a)*d,.028+r()*.1,Math.sin(a)*d),g);}},
+  zincPlate(g){
+    box(.33,.30,.035,.008,zinc,V(-.035,.15,.015),g);
+    box(.30,.27,.035,.008,zinc,V(.045,.135,-.035),g);
+  },
+  zincPowder(g){
+    const r=seeded(7);
+    for(let i=0;i<90;i++){
+      const a=r()*Math.PI*2,d=Math.sqrt(r())*.18;
+      const h=.026+(1-d/.19)*.13+r()*.035;
+      ball(.019+r()*.011,zinc,V(Math.cos(a)*d,h,Math.sin(a)*d),g);
+    }
+  },
+  alkalineFull(g){fullBattery(g,gold);},
   alkalineSection(g){
     half(g,.165,.48,gold,.25);half(g,.152,.47,steel,.25);
     half(g,.137,.405,manganese,.25);half(g,.083,.405,separator,.25);
