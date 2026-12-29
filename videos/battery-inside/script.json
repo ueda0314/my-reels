@@ -1,0 +1,351 @@
+{
+  "template": "explain",
+  "title": "電池をゼロから作ってみたら？",
+  "set": "lab",
+  "cast": {
+    "inventor": {
+      "shirt": "#198d92",
+      "hair": "#563d2e",
+      "coat": true,
+      "glasses": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "set": "room",
+      "say": "塩水と金属で、電池を作ってみたら？",
+      "head": [
+        "塩水と金属で",
+        "電池を作ってみたら？"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "saltSet",
+          "at": "center",
+          "size": 1.35,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "inventor",
+          "at": "left",
+          "size": 0.6,
+          "from": "left",
+          "on": "電池"
+        },
+        {
+          "do": "gesture",
+          "who": "inventor",
+          "pose": "think",
+          "on": "作って"
+        }
+      ]
+    },
+    {
+      "id": "volta",
+      "say": "銅と亜鉛を、塩水を含んだ布と重ねると、亜鉛から電子が出て電気が流れた！",
+      "head": [
+        "1800年 ボルタ",
+        "電気が流れた！"
+      ],
+      "hl": 1,
+      "hlOn": "電気が流れた",
+      "cam": [
+        "high",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "voltaPile",
+          "at": "center",
+          "size": 1.45,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "electronPath",
+          "at": "right",
+          "size": 1.1,
+          "on": "電子"
+        },
+        {
+          "do": "label",
+          "text": "電流",
+          "to": "electronPath",
+          "color": "teal",
+          "on": "電気が流れた"
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "say": "これでずっと使える？ でも、泡がたまって電気が弱くなる。",
+      "head": [
+        "ところが…",
+        "電気が弱くなる"
+      ],
+      "hl": 1,
+      "hlOn": "電気が弱くなる",
+      "cam": [
+        "near",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "bubblePile",
+          "at": "center",
+          "size": 1.25,
+          "on": 0
+        },
+        {
+          "do": "shake",
+          "item": "bubblePile",
+          "on": "泡が"
+        },
+        {
+          "do": "label",
+          "text": "水素の泡",
+          "to": "bubblePile",
+          "color": "red",
+          "on": "泡が"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "say": "そこで、泡ができにくい仕組みを考えた。電子を受け取る黒い材料、二酸化マンガンを使ったんだ。",
+      "head": [
+        "黒い材料を使う",
+        "二酸化マンガン"
+      ],
+      "hl": 1,
+      "hlOn": "二酸化マンガン",
+      "cam": [
+        "left",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "ore",
+          "at": "left",
+          "size": 1.3,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "wetCell",
+          "at": "right",
+          "size": 1.3,
+          "on": "電子を"
+        },
+        {
+          "do": "label",
+          "text": "1866年 ルクランシェ",
+          "to": "wetCell",
+          "color": "teal",
+          "on": "使った"
+        }
+      ]
+    },
+    {
+      "id": "spill",
+      "say": "でも、液体がこぼれる。持ち歩きにくい！",
+      "head": [
+        "新たな問題",
+        "持ち歩きにくい"
+      ],
+      "hl": 1,
+      "hlOn": "持ち歩きにくい",
+      "cam": [
+        "front",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "wetCell",
+          "at": "left",
+          "size": 1.25,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "spillCell",
+          "at": "right",
+          "size": 1.2,
+          "on": "こぼれる"
+        },
+        {
+          "do": "shake",
+          "item": "spillCell",
+          "on": "持ち歩き"
+        }
+      ]
+    },
+    {
+      "id": "dry",
+      "say": "じゃあ、片栗粉のようなデンプンで液体にとろみをつけたら？ 乾電池が誕生！",
+      "head": [
+        "液体を固める",
+        "マンガン乾電池"
+      ],
+      "hl": 1,
+      "hlOn": "乾電池が誕生",
+      "cam": [
+        "high",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "starch",
+          "at": "left",
+          "size": 1.15,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "dryPaste",
+          "at": "center",
+          "size": 1.1,
+          "on": "とろみ"
+        },
+        {
+          "do": "reveal",
+          "item": "dryCell",
+          "at": "right",
+          "size": 1.25,
+          "on": "乾電池が誕生"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "say": "亜鉛を粉末にすると、反応できる面が増える。電気を通しやすい液体も使って、さらにパワーアップ！",
+      "head": [
+        "もっとパワーを",
+        "アルカリ乾電池へ"
+      ],
+      "hl": 1,
+      "hlOn": "パワーアップ",
+      "cam": [
+        "left",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "zincPlate",
+          "at": "left",
+          "size": 1.2,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "zincPowder",
+          "at": "right",
+          "size": 1.2,
+          "on": "粉末"
+        },
+        {
+          "do": "label",
+          "text": "反応する面が増える",
+          "to": "zincPowder",
+          "color": "teal",
+          "on": "面が増える"
+        },
+        {
+          "do": "show",
+          "item": "flask",
+          "at": "center",
+          "size": 0.7,
+          "on": "液体"
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "say": "今のアルカリ乾電池にも、亜鉛、二酸化マンガン、そして電解液が入っている。",
+      "head": [
+        "今の乾電池の中",
+        "昔の材料が活躍"
+      ],
+      "hl": 1,
+      "hlOn": "亜鉛",
+      "cam": [
+        "front",
+        "high"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "alkalineSection",
+          "at": "center",
+          "size": 1.4,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "text": "中央：亜鉛\n外側：二酸化マンガン",
+          "to": "alkalineSection",
+          "color": "teal",
+          "on": "二酸化マンガン"
+        },
+        {
+          "do": "show",
+          "item": "bulb",
+          "at": "right",
+          "size": 0.75,
+          "on": "電解液"
+        }
+      ]
+    }
+  ],
+  "citation": {
+    "say": "出典は、日本大百科全書など。",
+    "text": "日本大百科全書・化学辞典・ブリタニカ国際大百科事典",
+    "note": "※仕組みと歴史を簡略化した模式図。実物の電池は分解しないでください。",
+    "urls": [
+      "https://kotobank.jp/word/電気-102136",
+      "https://kotobank.jp/word/電池-102568",
+      "https://kotobank.jp/word/るくらんしぇ電池-3175597",
+      "https://kotobank.jp/word/乾電池-49319",
+      "https://kotobank.jp/word/アルカリ蓄電池-3141964"
+    ]
+  },
+  "outro": {
+    "say": "小さな電池に、大きな発明の歴史。ゴイク電池。",
+    "head": [
+      "小さな電池に大きな歴史",
+      "ゴイク電池"
+    ],
+    "button": "GOIKU"
+  },
+  "caption": "塩水と金属から始まった乾電池の歴史。研究者が問題を解決するたびに、電池は進化してきました。今のアルカリ乾電池にも、昔から使われてきた材料が詰まっています。\n\nゴイク電池",
+  "hashtags": [
+    "ゴイク電池",
+    "GOIKU",
+    "乾電池",
+    "科学",
+    "ものづくり"
+  ],
+  "thumb": {
+    "q": [
+      "塩水と金属で",
+      "電池を作って",
+      "みたら？"
+    ],
+    "t": 2,
+    "tag": "電池の発明史"
+  }
+}
