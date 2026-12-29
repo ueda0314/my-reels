@@ -1,0 +1,17 @@
+[
+  {
+    "claim": "化学電池の構成とエネルギー変換",
+    "quote": "正極，負極，電解質から構成され，外部回路と接続すると正極と負極で電気化学反応が生じ",
+    "url": "https://www.jstage.jst.go.jp/article/jsssj/38/12/38_626/_pdf"
+  },
+  {
+    "claim": "蓄電池は可逆的な反応により充電可能",
+    "quote": "逆方向の反応が可逆的に進行する（充電）と，繰り返し使用できる蓄電池となる",
+    "url": "https://www.jstage.jst.go.jp/article/jsssj/38/12/38_626/_pdf"
+  },
+  {
+    "claim": "電子は外部回路を負極から正極へ移動",
+    "quote": "負極から外部回路に放出されて正極に移動する電子の流れ",
+    "url": "https://www.jstage.jst.go.jp/article/ieiej/37/1/37_64/_pdf"
+  }
+]
