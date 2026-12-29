@@ -1,7 +1,7 @@
 {
   "template": "explain",
   "title": "電池をゼロから作ってみたら？",
-  "set": "lab",
+  "set": "stage",
   "cast": {
     "inventor": {
       "shirt": "#198d92",
@@ -13,7 +13,7 @@
   "scenes": [
     {
       "id": "hook",
-      "set": "room",
+      "set": "stage",
       "say": "塩水と金属で、電池を作ってみたら？",
       "head": [
         "塩水と金属で",
@@ -21,30 +21,27 @@
       ],
       "hl": 1,
       "cam": [
-        "front",
-        "near"
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "saltSet",
           "at": "center",
-          "size": 1.35,
+          "size": 2.25,
           "on": 0
         },
         {
-          "do": "show",
-          "item": "inventor",
-          "at": "left",
-          "size": 0.6,
-          "from": "left",
+          "do": "shake",
+          "item": "saltSet",
           "on": "電池"
-        },
-        {
-          "do": "gesture",
-          "who": "inventor",
-          "pose": "think",
-          "on": "作って"
         }
       ]
     },
@@ -58,15 +55,21 @@
       "hl": 1,
       "hlOn": "電気が流れた",
       "cam": [
-        "high",
-        "front"
+        {
+          "view": "front",
+          "zoom": 0.78
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "voltaPile",
           "at": "center",
-          "size": 1.65,
+          "size": 2.5,
           "on": 0
         },
         {
@@ -77,17 +80,22 @@
         {
           "do": "show",
           "item": "voltaPowered",
-          "at": "center",
-          "size": 1.65,
+          "at": [
+            0.22,
+            0.12,
+            0
+          ],
+          "size": 2.15,
           "on": "電子",
-          "wait": 0.25
+          "wait": 0.2
         },
         {
           "do": "label",
           "text": "電子の流れ",
           "to": "voltaPowered",
-          "color": "teal",
-          "on": "電気が流れた"
+          "color": "y",
+          "on": "電気が流れた",
+          "up": -0.13
         }
       ]
     },
@@ -101,15 +109,21 @@
       "hl": 1,
       "hlOn": "電気が弱くなる",
       "cam": [
-        "near",
-        "right"
+        {
+          "view": "front",
+          "zoom": 0.79
+        },
+        {
+          "view": "near",
+          "zoom": 0.94
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "bubblePile",
           "at": "center",
-          "size": 1.25,
+          "size": 2.4,
           "on": 0
         },
         {
@@ -122,7 +136,8 @@
           "text": "水素の泡",
           "to": "bubblePile",
           "color": "red",
-          "on": "泡が"
+          "on": "泡が",
+          "up": -0.1
         }
       ]
     },
@@ -136,30 +151,43 @@
       "hl": 1,
       "hlOn": "二酸化マンガン",
       "cam": [
-        "left",
-        "front"
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "ore",
-          "at": "left",
-          "size": 1.3,
+          "at": "center",
+          "size": 2.8,
           "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "ore",
+          "on": "電子を"
         },
         {
           "do": "show",
           "item": "wetCell",
-          "at": "right",
-          "size": 1.3,
-          "on": "電子を"
+          "at": "center",
+          "size": 2.45,
+          "on": "電子を",
+          "wait": 0.22
         },
         {
           "do": "label",
           "text": "1866年 ルクランシェ",
           "to": "wetCell",
           "color": "teal",
-          "on": "使った"
+          "on": "使った",
+          "up": -0.1
         }
       ]
     },
@@ -173,23 +201,39 @@
       "hl": 1,
       "hlOn": "持ち歩きにくい",
       "cam": [
-        "front",
-        "right"
+        {
+          "view": "front",
+          "zoom": 0.85
+        },
+        {
+          "view": "near",
+          "zoom": 1.05
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "wetCell",
-          "at": "left",
-          "size": 1.25,
+          "at": "center",
+          "size": 2.3,
           "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "wetCell",
+          "on": "こぼれる"
         },
         {
           "do": "show",
           "item": "spillCell",
-          "at": "right",
-          "size": 1.2,
-          "on": "こぼれる"
+          "at": [
+            -0.24,
+            0.12,
+            0
+          ],
+          "size": 2,
+          "on": "こぼれる",
+          "wait": 0.15
         },
         {
           "do": "shake",
@@ -200,82 +244,186 @@
     },
     {
       "id": "dry",
-      "say": "じゃあ、片栗粉のようなデンプンで液体にとろみをつけたら？ 乾電池が誕生！",
+      "say": "じゃあ、片栗粉のようなデンプンで液体にとろみをつけたら？",
       "head": [
-        "液体を固める",
-        "マンガン乾電池"
+        "液体にとろみを",
+        "つけてみたら？"
       ],
       "hl": 1,
-      "hlOn": "乾電池が誕生",
+      "hlOn": "とろみ",
       "cam": [
-        "high",
-        "front"
+        {
+          "view": "front",
+          "zoom": 0.74
+        },
+        {
+          "view": "near",
+          "zoom": 0.82
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "starch",
-          "at": "left",
-          "size": 1.15,
+          "at": "center",
+          "size": 2.75,
           "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "starch",
+          "on": "とろみ"
         },
         {
           "do": "show",
           "item": "dryPaste",
           "at": "center",
-          "size": 1.1,
-          "on": "とろみ"
+          "size": 2.75,
+          "on": "とろみ",
+          "wait": 0.15
         },
+        {
+          "do": "label",
+          "text": "ペースト状に",
+          "to": "dryPaste",
+          "color": "teal",
+          "on": "つけたら",
+          "up": -0.06
+        }
+      ]
+    },
+    {
+      "id": "dry-complete",
+      "say": "乾電池が誕生！",
+      "head": [
+        "持ち運びやすい",
+        "マンガン乾電池"
+      ],
+      "hl": 1,
+      "hlOn": "誕生",
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
+        }
+      ],
+      "acts": [
         {
           "do": "reveal",
           "item": "dryCell",
-          "at": "right",
-          "size": 1.25,
-          "on": "乾電池が誕生"
+          "at": "center",
+          "size": 2.45,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "text": "液体がこぼれにくい",
+          "to": "dryCell",
+          "color": "teal",
+          "on": "乾電池",
+          "up": -0.1
         }
       ]
     },
     {
       "id": "power",
-      "say": "亜鉛を粉末にすると、反応できる面が増える。電気を通しやすい液体も使って、さらにパワーアップ！",
+      "say": "亜鉛を粉末にすると、反応できる面が増える。",
       "head": [
-        "もっとパワーを",
-        "アルカリ乾電池へ"
+        "亜鉛を細かく",
+        "反応できる面が増える"
       ],
       "hl": 1,
-      "hlOn": "パワーアップ",
+      "hlOn": "面が増える",
       "cam": [
-        "left",
-        "near"
+        {
+          "view": "front",
+          "zoom": 0.72
+        },
+        {
+          "view": "high",
+          "zoom": 0.82
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "zincPlate",
-          "at": "left",
-          "size": 1.2,
+          "at": "center",
+          "size": 2.8,
           "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "zincPlate",
+          "on": "粉末"
         },
         {
           "do": "show",
           "item": "zincPowder",
-          "at": "right",
-          "size": 1.2,
-          "on": "粉末"
+          "at": "center",
+          "size": 3.05,
+          "on": "粉末",
+          "wait": 0.18
         },
         {
           "do": "label",
-          "text": "反応する面が増える",
+          "text": "粒の表面で反応",
           "to": "zincPowder",
           "color": "teal",
-          "on": "面が増える"
+          "on": "面が増える",
+          "up": 0.08
+        }
+      ]
+    },
+    {
+      "id": "power-complete",
+      "say": "電気を通しやすい液体も使って、さらにパワーアップ！",
+      "head": [
+        "液体も改良",
+        "アルカリ乾電池へ"
+      ],
+      "hl": 1,
+      "hlOn": "パワーアップ",
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
         },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
+      ],
+      "acts": [
         {
           "do": "show",
           "item": "flask",
           "at": "center",
-          "size": 0.7,
-          "on": "液体"
+          "size": 1.8,
+          "on": 0,
+          "color": "#23aeca"
+        },
+        {
+          "do": "label",
+          "text": "アルカリ性の液体",
+          "to": "flask",
+          "color": "blue",
+          "on": 0,
+          "up": -0.1,
+          "sec": 2
+        },
+        {
+          "do": "hide",
+          "item": "flask",
+          "on": "パワーアップ"
+        },
+        {
+          "do": "reveal",
+          "item": "alkalineFull",
+          "at": "center",
+          "size": 2.4,
+          "on": "パワーアップ",
+          "wait": 0.15
         }
       ]
     },
@@ -289,30 +437,30 @@
       "hl": 1,
       "hlOn": "亜鉛",
       "cam": [
-        "front",
-        "near"
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
       ],
       "acts": [
         {
           "do": "show",
           "item": "alkalineSection",
           "at": "center",
-          "size": 1.9,
+          "size": 2.4,
           "on": 0
         },
         {
           "do": "label",
-          "text": "中央：亜鉛と電解液\n外側：二酸化マンガン",
+          "text": "中央：亜鉛と電解液\n黒い外側：二酸化マンガン",
           "to": "alkalineSection",
           "color": "teal",
-          "on": "二酸化マンガン"
-        },
-        {
-          "do": "show",
-          "item": "bulb",
-          "at": "right",
-          "size": 0.6,
-          "on": "電解液"
+          "on": "二酸化マンガン",
+          "up": -0.07
         }
       ]
     }
