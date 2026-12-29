@@ -66,20 +66,26 @@
           "do": "show",
           "item": "voltaPile",
           "at": "center",
-          "size": 1.45,
+          "size": 1.65,
           "on": 0
         },
         {
-          "do": "show",
-          "item": "electronPath",
-          "at": "right",
-          "size": 1.1,
+          "do": "hide",
+          "item": "voltaPile",
           "on": "電子"
         },
         {
+          "do": "show",
+          "item": "voltaPowered",
+          "at": "center",
+          "size": 1.65,
+          "on": "電子",
+          "wait": 0.25
+        },
+        {
           "do": "label",
-          "text": "電流",
-          "to": "electronPath",
+          "text": "電子の流れ",
+          "to": "voltaPowered",
           "color": "teal",
           "on": "電気が流れた"
         }
@@ -284,19 +290,19 @@
       "hlOn": "亜鉛",
       "cam": [
         "front",
-        "high"
+        "near"
       ],
       "acts": [
         {
           "do": "show",
           "item": "alkalineSection",
           "at": "center",
-          "size": 1.4,
+          "size": 1.9,
           "on": 0
         },
         {
           "do": "label",
-          "text": "中央：亜鉛\n外側：二酸化マンガン",
+          "text": "中央：亜鉛と電解液\n外側：二酸化マンガン",
           "to": "alkalineSection",
           "color": "teal",
           "on": "二酸化マンガン"
@@ -305,7 +311,7 @@
           "do": "show",
           "item": "bulb",
           "at": "right",
-          "size": 0.75,
+          "size": 0.6,
           "on": "電解液"
         }
       ]
