@@ -52,14 +52,19 @@ export default {
     box(.19,.023,.18,.006,copper,V(-.04,.025,.22),g);
     box(.19,.023,.18,.006,zinc,V(.06,.054,.22),g);
   },
-  voltaPile(g){discStack(g);tube([[-.16,.04,0],[-.27,.035,.01],[-.30,.17,.02],[-.24,.36,.01],[-.16,.45,0]],.012,dark,g);},
-  electronPath(g){
-    box(.34,.07,.30,.02,dark,V(0,.035,0),g);
-    tube([[-.13,.06,.05],[-.17,.2,.05],[0,.34,.05],[.17,.2,.05],[.13,.06,.05]],.013,copper,g);
-    const light = mat(0xffdc54,{emissive:0xffc439,emissiveIntensity:1.2});
-    const points=[];
-    for(let i=0;i<5;i++)points.push(ball(.022,light,V(0,0,0),g));
-    g.userData.tick=t=>points.forEach((p,i)=>{const u=((t*.38+i/5)%1)*Math.PI;p.position.set(-Math.cos(u)*.16,.06+Math.sin(u)*.28,.064);});
+  voltaPile(g){discStack(g);},
+  voltaPowered(g){
+    discStack(g);
+    const path=[[-.17,.04,0],[-.35,.04,0],[-.35,.44,0],[-.17,.45,0]];
+    tube(path,.012,dark,g);
+    box(.10,.12,.07,.012,mat(0xeac66d),V(-.35,.24,.005),g);
+    box(.065,.07,.006,.006,mat(0xffffff),V(-.35,.24,.042),g);
+    const needle=box(.008,.041,.008,.003,mat(0xc84035),V(-.35,.242,.047),g);
+    needle.rotation.z=-.55;
+    const light=mat(0xffdc54,{emissive:0xffc439,emissiveIntensity:.9});
+    const curve=new THREE.CatmullRomCurve3(path.map(p=>V(...p)));
+    const points=Array.from({length:5},()=>ball(.016,light,V(0,0,0),g));
+    g.userData.tick=t=>points.forEach((p,i)=>p.position.copy(curve.getPointAt((t*.45+i/5)%1)));
   },
   bubblePile(g){discStack(g);const bubbles=[];for(let i=0;i<12;i++)bubbles.push(ball(.02+(i%3)*.008,mat(0xd9f7ff,{transparent:true,opacity:.75,roughness:.1}),V(0,0,0),g));g.userData.tick=t=>bubbles.forEach((p,i)=>{const h=(t*.16+i*.043)%.38;p.position.set(.17+Math.sin(i*2.4)*.035,.07+h,.06+Math.cos(i*2.4)*.035);});},
   ore(g){const r=seeded(3);for(let i=0;i<9;i++){const a=i*2.4;const o=mesh(new THREE.DodecahedronGeometry(.07+r()*.06,0),manganese,V(Math.sin(a)*.13,.075+r()*.09,Math.cos(a)*.12),g);o.rotation.set(r()*2,r()*2,r()*2);}},
