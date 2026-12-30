@@ -1,6 +1,6 @@
 {
   "template": "explain",
-  "title": "電池をゼロから作ってみたら？",
+  "title": "電池の中身ってどうなっている？ 発明の歴史",
   "set": "stage",
   "cast": {
     "inventor": {
@@ -14,12 +14,13 @@
     {
       "id": "hook",
       "set": "stage",
-      "say": "塩水と金属で、電池を作ってみたら？",
+      "say": "塩水と金属から、乾電池ができるまでをたどってみよう。",
       "head": [
-        "塩水と金属で",
-        "電池を作ってみたら？"
+        "塩水と金属",
+        "乾電池ができるまで"
       ],
       "hl": 1,
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
@@ -35,29 +36,24 @@
           "do": "show",
           "item": "saltSet",
           "at": "center",
-          "size": 2.25,
+          "size": 2.1,
           "on": 0
-        },
-        {
-          "do": "shake",
-          "item": "saltSet",
-          "on": "電池"
         }
       ]
     },
     {
-      "id": "volta",
-      "say": "銅と亜鉛を、塩水を含んだ布と重ねると、亜鉛から電子が出て電気が流れた！",
+      "id": "metals",
+      "say": "まずは銅と亜鉛。十円玉にも銅が使われ、亜鉛は鉄のさび止めにも使われる。",
       "head": [
-        "1800年 ボルタ",
-        "電気が流れた！"
+        "身近な金属",
+        "銅と亜鉛"
       ],
       "hl": 1,
-      "hlOn": "電気が流れた",
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
-          "zoom": 0.78
+          "zoom": 0.84
         },
         {
           "view": "near",
@@ -67,89 +63,22 @@
       "acts": [
         {
           "do": "show",
-          "item": "voltaPile",
+          "item": "familiarMetals",
           "at": "center",
-          "size": 2.5,
+          "size": 2,
           "on": 0
-        },
-        {
-          "do": "hide",
-          "item": "voltaPile",
-          "on": "電子"
-        },
-        {
-          "do": "show",
-          "item": "voltaPowered",
-          "at": [
-            0.22,
-            0.12,
-            0
-          ],
-          "size": 2.15,
-          "on": "電子",
-          "wait": 0.2
-        },
-        {
-          "do": "label",
-          "text": "電子の流れ",
-          "to": "voltaPowered",
-          "color": "y",
-          "on": "電気が流れた",
-          "up": -0.13
         }
       ]
     },
     {
-      "id": "predict",
-      "say": "これでずっと使える？ でも、泡がたまって電気が弱くなる。",
+      "id": "difference",
+      "say": "金属によって、電子という電気を帯びた粒の手放しやすさが違う。亜鉛は銅より手放しやすい。",
       "head": [
-        "ところが…",
-        "電気が弱くなる"
+        "電子の手放しやすさ",
+        "亜鉛＞銅"
       ],
       "hl": 1,
-      "hlOn": "電気が弱くなる",
-      "cam": [
-        {
-          "view": "front",
-          "zoom": 0.79
-        },
-        {
-          "view": "near",
-          "zoom": 0.94
-        }
-      ],
-      "acts": [
-        {
-          "do": "show",
-          "item": "bubblePile",
-          "at": "center",
-          "size": 2.4,
-          "on": 0
-        },
-        {
-          "do": "shake",
-          "item": "bubblePile",
-          "on": "泡が"
-        },
-        {
-          "do": "label",
-          "text": "水素の泡",
-          "to": "bubblePile",
-          "color": "red",
-          "on": "泡が",
-          "up": -0.1
-        }
-      ]
-    },
-    {
-      "id": "result",
-      "say": "そこで、泡ができにくい仕組みを考えた。電子を受け取る黒い材料、二酸化マンガンを使ったんだ。",
-      "head": [
-        "黒い材料を使う",
-        "二酸化マンガン"
-      ],
-      "hl": 1,
-      "hlOn": "二酸化マンガン",
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
@@ -157,57 +86,361 @@
         },
         {
           "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "electronComparison",
+          "at": "center",
+          "size": 1.95,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "electronComparison",
+          "text": "亜鉛は電子を出しやすい",
+          "on": "亜鉛",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "salt",
+      "say": "金属を並べても電気は取り出せない。そこで塩水を使う。塩が溶けると、電気を帯びたイオンに分かれる。",
+      "head": [
+        "塩水が必要",
+        "イオンが動ける"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "saltIons",
+          "at": "center",
+          "size": 2.2,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "saltIons",
+          "text": "プラスとマイナスのイオン",
+          "on": "イオン",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "say": "亜鉛と銅を塩水に入れて、導線でつなげてみよう。どんなことが起きる？",
+      "head": [
+        "つないでみる",
+        "何が起きる？"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
           "zoom": 0.97
         }
       ],
       "acts": [
         {
           "do": "show",
-          "item": "ore",
+          "item": "plainCell",
           "at": "center",
-          "size": 2.8,
+          "size": 2,
           "on": 0
         },
         {
           "do": "hide",
-          "item": "ore",
-          "on": "電子を"
+          "item": "plainCell",
+          "on": "導線"
         },
         {
           "do": "show",
-          "item": "wetCell",
+          "item": "flowCell",
           "at": "center",
-          "size": 2.45,
-          "on": "電子を",
-          "wait": 0.22
-        },
-        {
-          "do": "label",
-          "text": "1866年 ルクランシェ",
-          "to": "wetCell",
-          "color": "teal",
-          "on": "使った",
-          "up": -0.1
+          "size": 2,
+          "on": "導線",
+          "wait": 0.2
         }
       ]
     },
     {
-      "id": "spill",
-      "say": "でも、液体がこぼれる。持ち歩きにくい！",
+      "id": "result",
+      "say": "亜鉛から銅へ電子が流れた！そのとき塩水の中ではイオンが動き、電気の流れを支えている。",
       "head": [
-        "新たな問題",
-        "持ち歩きにくい"
+        "外の導線は電子",
+        "液体の中はイオン"
       ],
       "hl": 1,
-      "hlOn": "持ち歩きにくい",
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
-          "zoom": 0.85
+          "zoom": 0.8
         },
         {
           "view": "near",
-          "zoom": 1.05
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "label",
+          "to": "flowCell",
+          "text": "電子は外の導線",
+          "on": 0,
+          "color": "y",
+          "up": -0.08,
+          "sec": 3
+        },
+        {
+          "do": "label",
+          "to": "flowCell",
+          "text": "イオンは液体",
+          "on": "イオン",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ],
+      "keep": true
+    },
+    {
+      "id": "volta",
+      "say": "1800年、ボルタは銅と亜鉛の板の間に、塩水をしみ込ませた布を挟んだ。",
+      "head": [
+        "1800年 ボルタ",
+        "板と布を重ねる"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "explodedPile",
+          "at": "center",
+          "size": 2.2,
+          "on": 0
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "say": "同じ組み合わせを積み重ねると、電流を押し出す力、つまり電圧を高くできた。",
+      "head": [
+        "積み重ねると",
+        "電圧が上がる"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "voltaPowered",
+          "at": "center",
+          "size": 2.15,
+          "on": 0
+        }
+      ]
+    },
+    {
+      "id": "bubble",
+      "say": "でも、銅の表面では電子を受け取る反応で水素の泡が発生する。泡がたまると電気が弱くなった。",
+      "head": [
+        "新たな問題",
+        "水素の泡"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "hydrogenCell",
+          "at": "center",
+          "size": 2,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "hydrogenCell",
+          "text": "水素の泡",
+          "on": "水素",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "daniell",
+      "say": "1836年、ダニエルは銅のイオンが溶けた液体を使った。銅のイオンが電子を受け取ると、固体の銅になる。",
+      "head": [
+        "1836年 ダニエル",
+        "電子を受け取る銅"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "daniellCell",
+          "at": "center",
+          "size": 1.95,
+          "on": 0
+        }
+      ]
+    },
+    {
+      "id": "danielllimit",
+      "say": "これなら水素の泡がたまりにくい。でも二種類の液体を別々に使う構造で、扱いにくかった。",
+      "head": [
+        "泡の問題を改善",
+        "でも扱いにくい"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
+      ],
+      "acts": [
+        {
+          "do": "label",
+          "to": "daniellCell",
+          "text": "二種類の液体",
+          "on": "二種類",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ],
+      "keep": true
+    },
+    {
+      "id": "manganese",
+      "say": "そこで、電子を受け取る固体の材料も使われるようになった。黒い鉱石に含まれる二酸化マンガンだ。",
+      "head": [
+        "電子を受け取る固体",
+        "二酸化マンガン"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "manganeseReceive",
+          "at": "center",
+          "size": 2,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "manganeseReceive",
+          "text": "二酸化マンガン",
+          "on": "二酸化マンガン",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "leclanche",
+      "say": "1866年、ルクランシェは亜鉛と二酸化マンガン、イオンが動ける塩化アンモニウムの水溶液を組み合わせた。",
+      "head": [
+        "1866年",
+        "ルクランシェ電池"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
         }
       ],
       "acts": [
@@ -215,50 +448,140 @@
           "do": "show",
           "item": "wetCell",
           "at": "center",
-          "size": 2.3,
+          "size": 2.15,
+          "on": 0
+        }
+      ]
+    },
+    {
+      "id": "carbon",
+      "say": "二酸化マンガンの近くには炭素棒。銅板の代わりに、導線から電子を黒い材料へ運ぶ通り道として使う。",
+      "head": [
+        "炭素棒を使う",
+        "電子の通り道"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "leclancheFlow",
+          "at": "center",
+          "size": 2.05,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "leclancheFlow",
+          "text": "炭素棒は電子の通り道",
+          "on": "炭素棒",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "leclanchegain",
+      "say": "亜鉛が電子を送り出し二酸化マンガンが受け取る。安価で構造も比較的簡単で、電報などに使われた。",
+      "head": [
+        "亜鉛と二酸化マンガン",
+        "実用的な電池へ"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "label",
+          "to": "leclancheFlow",
+          "text": "亜鉛から二酸化マンガンへ",
+          "on": 0,
+          "color": "y",
+          "up": -0.08,
+          "sec": 3
+        }
+      ],
+      "keep": true
+    },
+    {
+      "id": "spill",
+      "say": "でもまだ液体が入っている。容器を倒すとこぼれるし、持ち歩きにくい。",
+      "head": [
+        "今度は液体が",
+        "こぼれちゃう"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "wetCell",
+          "at": "center",
+          "size": 2.15,
           "on": 0
         },
         {
           "do": "hide",
           "item": "wetCell",
-          "on": "こぼれる"
+          "on": "倒す"
         },
         {
           "do": "show",
           "item": "spillCell",
-          "at": [
-            -0.24,
-            0.12,
-            0
-          ],
-          "size": 2,
-          "on": "こぼれる",
-          "wait": 0.15
-        },
-        {
-          "do": "shake",
-          "item": "spillCell",
-          "on": "持ち歩き"
+          "at": "center",
+          "size": 2.15,
+          "on": "倒す",
+          "wait": 0.2
         }
       ]
     },
     {
-      "id": "dry",
-      "say": "じゃあ、片栗粉のようなデンプンで液体にとろみをつけたら？",
+      "id": "starch",
+      "say": "料理で片栗粉を使うと、液体にとろみがつくよね。電池にも、似た工夫が使われるようになった。",
       "head": [
-        "液体にとろみを",
-        "つけてみたら？"
+        "料理の工夫にヒント",
+        "とろみをつける"
       ],
       "hl": 1,
-      "hlOn": "とろみ",
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
-          "zoom": 0.74
+          "zoom": 0.84
         },
         {
           "view": "near",
-          "zoom": 0.82
+          "zoom": 0.97
         }
       ],
       "acts": [
@@ -266,7 +589,7 @@
           "do": "show",
           "item": "starch",
           "at": "center",
-          "size": 2.75,
+          "size": 2.1,
           "on": 0
         },
         {
@@ -278,116 +601,66 @@
           "do": "show",
           "item": "dryPaste",
           "at": "center",
-          "size": 2.25,
+          "size": 2.2,
           "on": "とろみ",
-          "wait": 0.15
-        },
-        {
-          "do": "label",
-          "text": "ペースト状に",
-          "to": "dryPaste",
-          "color": "teal",
-          "on": "つけたら",
-          "up": -0.06
+          "wait": 0.2
         }
       ]
     },
     {
-      "id": "dry-complete",
-      "say": "乾電池が誕生！",
+      "id": "paste",
+      "say": "デンプンなどで電池の液体をペースト状にして、こぼれにくくした。これでも中のイオンは移動できる。",
       "head": [
-        "持ち運びやすい",
+        "液体をペーストに",
+        "持ち運びやすく"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "label",
+          "to": "dryPaste",
+          "text": "ペースト状",
+          "on": 0,
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        },
+        {
+          "do": "label",
+          "to": "dryPaste",
+          "text": "イオンは移動できる",
+          "on": "イオン",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ],
+      "keep": true
+    },
+    {
+      "id": "zincCan",
+      "say": "さらに、亜鉛を外側の缶にすれば、容器と電子を送り出す材料を兼ねられる。マンガン乾電池の原形だ。",
+      "head": [
+        "亜鉛が容器にも",
         "マンガン乾電池"
       ],
       "hl": 1,
-      "hlOn": "誕生",
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
-          "zoom": 0.8
-        }
-      ],
-      "acts": [
-        {
-          "do": "reveal",
-          "item": "dryCell",
-          "at": "center",
-          "size": 2.45,
-          "on": 0
-        },
-        {
-          "do": "label",
-          "text": "液体がこぼれにくい",
-          "to": "dryCell",
-          "color": "teal",
-          "on": "乾電池",
-          "up": -0.1
-        }
-      ]
-    },
-    {
-      "id": "power",
-      "say": "亜鉛を粉末にすると、反応できる面が増える。",
-      "head": [
-        "亜鉛を細かく",
-        "反応できる面が増える"
-      ],
-      "hl": 1,
-      "hlOn": "面が増える",
-      "cam": [
-        {
-          "view": "front",
-          "zoom": 0.72
-        },
-        {
-          "view": "high",
           "zoom": 0.82
-        }
-      ],
-      "acts": [
-        {
-          "do": "show",
-          "item": "zincPlate",
-          "at": "center",
-          "size": 2.8,
-          "on": 0
-        },
-        {
-          "do": "hide",
-          "item": "zincPlate",
-          "on": "粉末"
-        },
-        {
-          "do": "show",
-          "item": "zincPowder",
-          "at": "center",
-          "size": 3.05,
-          "on": "粉末",
-          "wait": 0.18
-        },
-        {
-          "do": "label",
-          "text": "粒の表面で反応",
-          "to": "zincPowder",
-          "color": "teal",
-          "on": "面が増える",
-          "up": 0.08
-        }
-      ]
-    },
-    {
-      "id": "power-complete",
-      "say": "電気を通しやすい液体も使って、さらにパワーアップ！",
-      "head": [
-        "液体も改良",
-        "アルカリ乾電池へ"
-      ],
-      "hl": 1,
-      "hlOn": "パワーアップ",
-      "cam": [
-        {
-          "view": "front",
-          "zoom": 0.8
         },
         {
           "view": "near",
@@ -397,45 +670,60 @@
       "acts": [
         {
           "do": "show",
-          "item": "flask",
-          "at": "center",
-          "size": 1.8,
-          "on": 0,
-          "color": "#23aeca"
-        },
-        {
-          "do": "label",
-          "text": "アルカリ性の液体",
-          "to": "flask",
-          "color": "blue",
-          "on": 0,
-          "up": -0.1,
-          "sec": 2
-        },
-        {
-          "do": "hide",
-          "item": "flask",
-          "on": "使って"
-        },
-        {
-          "do": "reveal",
-          "item": "alkalineFull",
+          "item": "zincCanSection",
           "at": "center",
           "size": 2.4,
-          "on": "使って",
-          "wait": 0.15
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "zincCanSection",
+          "text": "外側の缶は亜鉛",
+          "on": "外側",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
         }
       ]
     },
     {
-      "id": "inside",
-      "say": "今のアルカリ乾電池にも、亜鉛、二酸化マンガン、そして電解液が入っている。",
+      "id": "surface",
+      "say": "電気の流れの大きさ、つまり電流を増やすには、亜鉛が反応できる面を増やしたい。なら細かい粒にしてみよう。",
       "head": [
-        "今の乾電池の中",
-        "昔の材料が活躍"
+        "もっと大きな電流",
+        "亜鉛を細かく"
       ],
       "hl": 1,
-      "hlOn": "亜鉛",
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "surfaceCompare",
+          "at": "center",
+          "size": 2,
+          "on": 0
+        }
+      ]
+    },
+    {
+      "id": "powder",
+      "say": "粒に分けると、同じ量でも液体と触れる面が増える。だから、電気を生み出す反応を進めやすくなる。",
+      "head": [
+        "同じ量でも",
+        "触れる面が増える"
+      ],
+      "hl": 1,
+      "speed": 1.07,
       "cam": [
         {
           "view": "front",
@@ -443,38 +731,224 @@
         },
         {
           "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "label",
+          "to": "surfaceCompare",
+          "text": "液体と触れる面が増える",
+          "on": "触れる",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ],
+      "keep": true
+    },
+    {
+      "id": "alkali",
+      "say": "液体も、水酸化カリウムを含むアルカリ性の水溶液に変更。イオンが動きやすく、大きな電流を取り出しやすくなった。",
+      "head": [
+        "液体も改良",
+        "イオンが動きやすい"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
           "zoom": 0.95
         }
       ],
       "acts": [
+        {
+          "do": "show",
+          "item": "alkaliIons",
+          "at": "center",
+          "size": 2.15,
+          "on": 0
+        },
+        {
+          "do": "label",
+          "to": "alkaliIons",
+          "text": "アルカリ性の電解液",
+          "on": "アルカリ",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "say": "マンガン乾電池で外側にあった亜鉛を粉にして中央に。二酸化マンガンは外側に。アルカリ乾電池が誕生！",
+      "head": [
+        "アルカリ乾電池",
+        "完成！"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "zincCanSection",
+          "at": "center",
+          "size": 2.4,
+          "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "zincCanSection",
+          "on": "中央"
+        },
         {
           "do": "show",
           "item": "alkalineSection",
           "at": "center",
           "size": 2.4,
+          "on": "中央",
+          "wait": 0.2
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "say": "現代の乾電池の中は、中央に亜鉛と電解液、外側に二酸化マンガン。その間には仕切りがある。",
+      "head": [
+        "今の乾電池の中",
+        "材料と仕切り"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.8
+        },
+        {
+          "view": "near",
+          "zoom": 0.96
+        }
+      ],
+      "acts": [
+        {
+          "do": "label",
+          "to": "alkalineSection",
+          "text": "中央：亜鉛と電解液",
+          "on": 0,
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        },
+        {
+          "do": "label",
+          "to": "alkalineSection",
+          "text": "外側：二酸化マンガン",
+          "on": "外側",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 3
+        }
+      ],
+      "keep": true
+    },
+    {
+      "id": "separator",
+      "say": "仕切りは、材料同士が直接触れるのを防ぎながら、イオンは通す。電池の反応を支える大事な部品なんだ。",
+      "head": [
+        "仕切りの役割",
+        "触れずにイオン移動"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
+          "view": "near",
+          "zoom": 0.95
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "separatorDiagram",
+          "at": "center",
+          "size": 2.15,
           "on": 0
         },
         {
           "do": "label",
-          "text": "中央：亜鉛と電解液\n黒い外側：二酸化マンガン",
-          "to": "alkalineSection",
+          "to": "separatorDiagram",
+          "text": "イオンは仕切りを通る",
+          "on": "イオン",
           "color": "teal",
-          "on": "二酸化マンガン",
-          "up": -0.07
+          "up": -0.08,
+          "sec": 3
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "say": "亜鉛が電子を出し、二酸化マンガンが受け取る。液体のイオンが反応を支える。長い工夫が、今も生きている。",
+      "head": [
+        "昔の発明が",
+        "今の電池に"
+      ],
+      "hl": 1,
+      "speed": 1.07,
+      "cam": [
+        {
+          "view": "front",
+          "zoom": 0.84
+        },
+        {
+          "view": "near",
+          "zoom": 0.97
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "alkalineFull",
+          "at": "center",
+          "size": 2.4,
+          "on": 0
         }
       ]
     }
   ],
   "citation": {
     "say": "出典は、日本大百科全書など。",
-    "text": "日本大百科全書・化学辞典・ブリタニカ国際大百科事典",
+    "text": "日本大百科全書・化学辞典・学術論文",
     "note": "※仕組みと歴史を簡略化した模式図。実物の電池は分解しないでください。",
     "urls": [
       "https://kotobank.jp/word/電気-102136",
       "https://kotobank.jp/word/電池-102568",
       "https://kotobank.jp/word/るくらんしぇ電池-3175597",
       "https://kotobank.jp/word/乾電池-49319",
-      "https://kotobank.jp/word/アルカリ蓄電池-3141964"
+      "https://kotobank.jp/word/アルカリ蓄電池-3141964",
+      "https://kotobank.jp/word/金属貨幣-54305",
+      "https://kotobank.jp/word/トタン板-3160870",
+      "https://kotobank.jp/word/いおん化傾向-3142802"
     ]
   },
   "outro": {
@@ -485,7 +959,7 @@
     ],
     "button": "GOIKU"
   },
-  "caption": "塩水と金属から始まった乾電池の歴史。研究者が問題を解決するたびに、電池は進化してきました。今のアルカリ乾電池にも、昔から使われてきた材料が詰まっています。\n\nゴイク電池",
+  "caption": "塩水と金属から、現代の乾電池まで。ボルタから続く発明と工夫を、3Dアニメーションでたどります。",
   "hashtags": [
     "ゴイク電池",
     "GOIKU",
