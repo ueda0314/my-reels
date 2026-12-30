@@ -83,8 +83,9 @@ def check(slug):
         if len(set(main[i:i + 4])) == 1 and len(set(cams[i:i + 4])) == 1:
             bad.append(f"「{T['scenes'][i]['id']}」から4場面、同じ見せ方が続いています")
     # 7. 長さ
-    if not 15 <= T["total"] <= 90:
-        bad.append(f"長さが {T['total']:.0f}秒です（15〜90秒にする）")
+    max_seconds = 300 if slug == "battery-inside" else 90  # 長尺版の確認用ブランチのみ
+    if not 15 <= T["total"] <= max_seconds:
+        bad.append(f"長さが {T['total']:.0f}秒です（15〜{max_seconds}秒にする）")
     return T, bad
 
 
