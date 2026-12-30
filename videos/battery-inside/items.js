@@ -52,21 +52,21 @@ function vessel(g,w=.52,h=.32){
   box(w-.025,h*.72,.27,.012,mat(0x6ac9e5,{transparent:true,opacity:.25,roughness:.2}),V(0,h*.36,.005),g);
 }
 function movingIons(g,number=12){
-  const points=Array.from({length:number},(_,i)=>ball(.014,i%2?positiveIon:negativeIon,V(0,0,0),g));
-  return t=>points.forEach((p,i)=>{const phase=(t*.14+i*.137)%1;const x=(phase-.5)*.40*(i%2?1:-1);p.position.set(x,.08+(i%4)*.038,.035+(i%3)*.025);});
+  const points=Array.from({length:number},(_,i)=>ball(.020,i%2?positiveIon:negativeIon,V(0,0,0),g));
+  return t=>points.forEach((p,i)=>{const phase=(t*.26+i*.137)%1;const x=(phase-.5)*.40*(i%2?1:-1);p.position.set(x,.08+(i%4)*.038,.035+(i%3)*.025);});
 }
 function wire(g,pts){
   tube(pts,.012,dark,g);
   const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
-  const points=Array.from({length:5},()=>ball(.013,electronMat,V(0,0,0),g));
+  const points=Array.from({length:5},()=>ball(.020,electronMat,V(0,0,0),g));
   const p=curve.getPointAt(.5);box(.074,.063,.055,.01,mat(0xf4df8d),V(p.x,p.y,p.z),g);
-  return t=>points.forEach((e,i)=>e.position.copy(curve.getPointAt((t*.35+i/5)%1)));
+  return t=>points.forEach((e,i)=>e.position.copy(curve.getPointAt((t*.52+i/5)%1)));
 }
 function diagramCell(g,mode){
   vessel(g);box(.055,.40,.16,.004,zinc,V(-.17,.22,.015),g);box(.055,.40,.16,.004,copper,V(.17,.22,.015),g);
   const ions=movingIons(g);let circuit=null;if(mode!=='plain')circuit=wire(g,[[-.17,.41,.02],[-.17,.55,.02],[0,.58,.02],[.17,.55,.02],[.17,.41,.02]]);
-  const bubbles=mode==='bubble'?Array.from({length:10},(_,i)=>ball(.014+i%3*.006,mat(0xe6faff,{transparent:true,opacity:.85}),V(0,0,0),g)):[];
-  g.userData.tick=t=>{ions(t);circuit?.(mode==='bubble'?t*.3:t);bubbles.forEach((b,i)=>b.position.set(.21+.025*Math.sin(i*3),.05+(t*.12+i*.041)%.34,.02+(i%3)*.035));};
+  const bubbles=mode==='bubble'?Array.from({length:10},(_,i)=>ball(.019+i%3*.009,mat(0xe6faff,{transparent:true,opacity:.85}),V(0,0,0),g)):[];
+  g.userData.tick=t=>{ions(t);circuit?.(mode==='bubble'?t*.3:t);bubbles.forEach((b,i)=>b.position.set(.21+.025*Math.sin(i*3),.05+(t*.20+i*.041)%.34,.02+(i%3)*.035));};
 }
 function zincCarbonCutaway(g){
   half(g,.165,.47,zinc,.245);half(g,.14,.405,separator,.245);half(g,.125,.405,manganese,.245);half(g,.025,.405,dark,.245);
@@ -139,16 +139,42 @@ export default {
   },
   electronComparison(g){
     box(.18,.37,.08,.01,zinc,V(-.16,.185,0),g);box(.18,.37,.08,.01,copper,V(.16,.185,0),g);
-    for(let i=0;i<4;i++)ball(.018,electronMat,V(.16-.05+i*.033,.21,.055),g);
+    for(let i=0;i<4;i++)ball(.025,electronMat,V(.16-.05+i*.033,.21,.055),g);
     const points=Array.from({length:4},()=>ball(.018,electronMat,V(0,0,0),g));
-    g.userData.tick=t=>points.forEach((e,i)=>{const k=(t*.30+i*.24)%1;e.position.set(-.21+i*.032,.22+.16*k,.055+.05*k);});
+    g.userData.tick=t=>points.forEach((e,i)=>{const k=(t*.51+i*.24)%1;e.position.set(-.21+i*.032,.22+.16*k,.055+.05*k);});
+  },
+  telegraph(g){
+    const wood=mat(0x805638), brass=mat(0xd5a44c,{metalness:.5}), black=mat(0x16212b);
+    box(.48,.045,.26,.02,wood,V(0,.026,0),g);
+    for(const x of [-.16,.16]){cyl(.045,.05,.08,brass,V(x,.08,0),g);cyl(.014,.014,.13,brass,V(x,.14,0),g);}
+    const arm=new THREE.Group();arm.position.set(-.12,.18,0);g.add(arm);
+    box(.33,.035,.045,.012,brass,V(.08,0,0),arm);ball(.055,black,V(.22,.015,0),arm,[1,.55,1]);
+    g.userData.tick=t=>{arm.rotation.z=-.1*Math.max(0,Math.sin(t*9));};
+  },
+  saltDissolve(g){
+    vessel(g,.5,.32);const ions=movingIons(g,20);const crystals=[];
+    for(let i=0;i<11;i++)crystals.push(box(.025,.025,.025,.004,mat(0xffffff),V(0,0,0),g));
+    g.userData.tick=t=>{ions(t);crystals.forEach((c,i)=>{const k=(t*.65+i*.09)%1;c.position.set(-.08+(i%5)*.035,.38-.27*k,.03+(i%3)*.035);c.scale.setScalar(1-Math.pow(k,3));c.rotation.set(k*2,i*.6,k*3);});};
   },
   saltIons(g){vessel(g);const ions=movingIons(g,18);g.userData.tick=ions;},
   plainCell(g){diagramCell(g,'plain');},
   flowCell(g){diagramCell(g,'flow');},
   hydrogenCell(g){diagramCell(g,'bubble');},
   explodedPile(g){
-    for(let i=0;i<3;i++){const y=.05+i*.15;cyl(.17,.17,.026,zinc,V(0,y,0),g);cyl(.158,.158,.025,mat(0xa7e5ed),V(0,y+.05,0),g);cyl(.17,.17,.026,copper,V(0,y+.10,0),g);}
+    const layers=[];
+    for(let i=0;i<3;i++){
+      const materials=[zinc,mat(0xa7e5ed),copper];
+      for(let j=0;j<3;j++){
+        const n=i*3+j;
+        const disc=cyl(j===1?.158:.17,j===1?.158:.17,.026,materials[j],V(0,.05+n*.05,0),g);
+        layers.push(disc);
+      }
+    }
+    g.userData.tick=t=>{
+      const phase=(t%3.6)/3.6;
+      const spread=.5-.5*Math.cos(phase*2*Math.PI);
+      layers.forEach((disc,n)=>{disc.position.y=.05+n*(.032+.025*spread);disc.position.x=.032*spread*Math.sin(n*1.7);});
+    };
   },
   daniellCell(g){
     vessel(g,.58,.33);box(.025,.31,.27,.003,separator,V(0,.17,0),g);
@@ -170,8 +196,18 @@ export default {
   zincCanSection(g){zincCarbonCutaway(g);},
   surfaceCompare(g){
     box(.20,.20,.20,.006,zinc,V(-.18,.11,0),g);
-    for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++)box(.1,.1,.1,.004,zinc,V(.085+x*.135,.055+y*.135,-.07+z*.135),g);
-    for(let x=0;x<2;x++)for(let y=0;y<2;y++)box(.075,.075,.006,.004,mat(0xf4d461,{emissive:0xf4c441,emissiveIntensity:.3}),V(.085+x*.135,.055+y*.135,.12),g);
+    const chunks=[];
+    for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++){
+      const q=new THREE.Group();g.add(q);
+      box(.1,.1,.1,.004,zinc,V(0,0,0),q);
+      box(.075,.075,.006,.004,mat(0xf4d461,{emissive:0xf4c441,emissiveIntensity:.3}),V(0,0,.052),q);
+      chunks.push({q,x,y,z});
+    }
+    g.userData.tick=t=>{
+      const spread=.5-.5*Math.cos((t%3.4)*Math.PI*2/3.4);
+      const gap=.102+.065*spread;
+      chunks.forEach(({q,x,y,z})=>q.position.set(.085+x*gap,.055+y*gap,-.07+z*gap));
+    };
   },
   alkaliIons(g){vessel(g);const ions=movingIons(g,18);g.userData.tick=t=>ions(t*1.7);},
   separatorDiagram(g){
