@@ -100,6 +100,15 @@
         {
           "do": "label",
           "to": "electronComparison",
+          "text": "電子の手放しやすさを比べる",
+          "on": "電子",
+          "color": "y",
+          "up": -0.08,
+          "sec": 2
+        },
+        {
+          "do": "label",
+          "to": "electronComparison",
           "text": "亜鉛は電子を出しやすい",
           "on": "亜鉛",
           "color": "teal",
@@ -604,6 +613,15 @@
           "size": 2.2,
           "on": "とろみ",
           "wait": 0.2
+        },
+        {
+          "do": "label",
+          "to": "dryPaste",
+          "text": "液体にとろみ",
+          "on": "電池にも",
+          "color": "teal",
+          "up": -0.08,
+          "sec": 2
         }
       ]
     },
@@ -743,6 +761,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "surfaceCompare",
+          "on": "反応"
         }
       ],
       "keep": true
