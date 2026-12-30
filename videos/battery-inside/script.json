@@ -23,12 +23,12 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.82
+          "view": "high",
+          "zoom": 0.85
         },
         {
-          "view": "near",
-          "zoom": 0.95
+          "view": "front",
+          "zoom": 0.82
         }
       ],
       "acts": [
@@ -38,6 +38,19 @@
           "at": "center",
           "size": 2.1,
           "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "saltSet",
+          "on": "乾電池"
+        },
+        {
+          "do": "show",
+          "item": "alkalineFull",
+          "at": "center",
+          "size": 2.2,
+          "on": "乾電池",
+          "wait": 0.2
         }
       ]
     },
@@ -52,12 +65,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.84
+          "view": "left",
+          "zoom": 0.85
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 0.92
+        },
+        {
+          "view": "right",
+          "zoom": 0.88
         }
       ],
       "acts": [
@@ -67,6 +84,15 @@
           "at": "center",
           "size": 2,
           "on": 0
+        },
+        {
+          "do": "label",
+          "to": "familiarMetals",
+          "text": "十円玉と亜鉛めっき",
+          "on": "十円玉",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -86,7 +112,11 @@
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 0.9
+        },
+        {
+          "view": "left",
+          "zoom": 0.92
         }
       ],
       "acts": [
@@ -128,8 +158,12 @@
       "speed": 1.07,
       "cam": [
         {
+          "view": "high",
+          "zoom": 0.84
+        },
+        {
           "view": "front",
-          "zoom": 0.82
+          "zoom": 0.85
         },
         {
           "view": "near",
@@ -139,19 +173,32 @@
       "acts": [
         {
           "do": "show",
-          "item": "saltIons",
+          "item": "saltSet",
           "at": "center",
-          "size": 2.2,
+          "size": 2.1,
           "on": 0
         },
         {
+          "do": "hide",
+          "item": "saltSet",
+          "on": "塩水"
+        },
+        {
+          "do": "show",
+          "item": "saltDissolve",
+          "at": "center",
+          "size": 2.15,
+          "on": "塩水",
+          "wait": 0.2
+        },
+        {
           "do": "label",
-          "to": "saltIons",
-          "text": "プラスとマイナスのイオン",
+          "to": "saltDissolve",
+          "text": "塩がイオンに分かれる",
           "on": "イオン",
           "color": "teal",
-          "up": -0.08,
-          "sec": 3
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -166,12 +213,16 @@
       "speed": 1.07,
       "cam": [
         {
+          "view": "left",
+          "zoom": 0.87
+        },
+        {
           "view": "front",
           "zoom": 0.84
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 1.01
         }
       ],
       "acts": [
@@ -209,11 +260,15 @@
       "cam": [
         {
           "view": "front",
-          "zoom": 0.8
+          "zoom": 0.86
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 0.97
+        },
+        {
+          "view": "high",
+          "zoom": 0.91
         }
       ],
       "acts": [
@@ -234,6 +289,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "flowCell",
+          "on": "支えている"
         }
       ],
       "keep": true
@@ -249,12 +309,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.82
+          "view": "high",
+          "zoom": 0.88
         },
         {
-          "view": "near",
-          "zoom": 0.95
+          "view": "front",
+          "zoom": 0.81
+        },
+        {
+          "view": "right",
+          "zoom": 0.88
         }
       ],
       "acts": [
@@ -264,6 +328,15 @@
           "at": "center",
           "size": 2.2,
           "on": 0
+        },
+        {
+          "do": "label",
+          "to": "explodedPile",
+          "text": "亜鉛・塩水の布・銅",
+          "on": "布",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -278,12 +351,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.84
+          "view": "left",
+          "zoom": 0.87
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 0.98
+        },
+        {
+          "view": "front",
+          "zoom": 0.83
         }
       ],
       "acts": [
@@ -293,6 +370,15 @@
           "at": "center",
           "size": 2.15,
           "on": 0
+        },
+        {
+          "do": "label",
+          "to": "voltaPowered",
+          "text": "電圧アップ",
+          "on": "電圧",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -307,12 +393,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.8
+          "view": "right",
+          "zoom": 0.88
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 1.02
+        },
+        {
+          "view": "front",
+          "zoom": 0.86
         }
       ],
       "acts": [
@@ -331,6 +421,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "hydrogenCell",
+          "on": "弱く"
         }
       ]
     },
@@ -345,12 +440,16 @@
       "speed": 1.07,
       "cam": [
         {
+          "view": "high",
+          "zoom": 0.89
+        },
+        {
           "view": "front",
-          "zoom": 0.82
+          "zoom": 0.84
         },
         {
           "view": "near",
-          "zoom": 0.95
+          "zoom": 1.01
         }
       ],
       "acts": [
@@ -360,6 +459,15 @@
           "at": "center",
           "size": 1.95,
           "on": 0
+        },
+        {
+          "do": "label",
+          "to": "daniellCell",
+          "text": "銅イオンが固体の銅に",
+          "on": "固体",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -374,12 +482,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.84
+          "view": "left",
+          "zoom": 0.9
         },
         {
-          "view": "near",
-          "zoom": 0.97
+          "view": "high",
+          "zoom": 0.91
+        },
+        {
+          "view": "front",
+          "zoom": 0.86
         }
       ],
       "acts": [
@@ -391,6 +503,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "daniellCell",
+          "on": "扱いにくかった"
         }
       ],
       "keep": true
@@ -406,12 +523,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.8
+          "view": "right",
+          "zoom": 0.82
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 0.88
+        },
+        {
+          "view": "front",
+          "zoom": 0.79
         }
       ],
       "acts": [
@@ -430,6 +551,15 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "label",
+          "to": "manganeseReceive",
+          "text": "電子を受け取る",
+          "on": "電子",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -444,12 +574,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.82
+          "view": "left",
+          "zoom": 0.88
+        },
+        {
+          "view": "high",
+          "zoom": 0.9
         },
         {
           "view": "near",
-          "zoom": 0.95
+          "zoom": 1.01
         }
       ],
       "acts": [
@@ -459,6 +593,15 @@
           "at": "center",
           "size": 2.15,
           "on": 0
+        },
+        {
+          "do": "label",
+          "to": "wetCell",
+          "text": "材料を組み合わせる",
+          "on": "組み合わせた",
+          "color": "teal",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -474,11 +617,15 @@
       "cam": [
         {
           "view": "front",
-          "zoom": 0.84
+          "zoom": 0.86
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 1.02
+        },
+        {
+          "view": "right",
+          "zoom": 0.88
         }
       ],
       "acts": [
@@ -497,6 +644,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "leclancheFlow",
+          "on": "通り道"
         }
       ]
     },
@@ -511,12 +663,16 @@
       "speed": 1.07,
       "cam": [
         {
+          "view": "high",
+          "zoom": 0.9
+        },
+        {
           "view": "front",
-          "zoom": 0.8
+          "zoom": 0.85
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 0.98
         }
       ],
       "acts": [
@@ -528,6 +684,19 @@
           "color": "y",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "hide",
+          "item": "leclancheFlow",
+          "on": "電報"
+        },
+        {
+          "do": "show",
+          "item": "telegraph",
+          "at": "center",
+          "size": 2.15,
+          "on": "電報",
+          "wait": 0.2
         }
       ],
       "keep": true
@@ -543,12 +712,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.82
+          "view": "left",
+          "zoom": 0.88
         },
         {
-          "view": "near",
-          "zoom": 0.95
+          "view": "front",
+          "zoom": 0.88
+        },
+        {
+          "view": "high",
+          "zoom": 0.91
         }
       ],
       "acts": [
@@ -571,6 +744,11 @@
           "size": 2.15,
           "on": "倒す",
           "wait": 0.2
+        },
+        {
+          "do": "shake",
+          "item": "wetCell",
+          "on": "液体"
         }
       ]
     },
@@ -585,12 +763,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.84
+          "view": "high",
+          "zoom": 0.8
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 0.89
+        },
+        {
+          "view": "right",
+          "zoom": 0.85
         }
       ],
       "acts": [
@@ -636,12 +818,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.8
+          "view": "near",
+          "zoom": 0.95
         },
         {
-          "view": "near",
-          "zoom": 0.96
+          "view": "high",
+          "zoom": 0.86
+        },
+        {
+          "view": "front",
+          "zoom": 0.83
         }
       ],
       "acts": [
@@ -655,13 +841,26 @@
           "sec": 3
         },
         {
+          "do": "hide",
+          "item": "dryPaste",
+          "on": "こぼれにくく"
+        },
+        {
+          "do": "show",
+          "item": "dryCell",
+          "at": "center",
+          "size": 2.15,
+          "on": "こぼれにくく",
+          "wait": 0.2
+        },
+        {
           "do": "label",
-          "to": "dryPaste",
-          "text": "イオンは移動できる",
+          "to": "dryCell",
+          "text": "中のイオンは移動できる",
           "on": "イオン",
           "color": "teal",
-          "up": -0.08,
-          "sec": 3
+          "sec": 2,
+          "up": -0.08
         }
       ],
       "keep": true
@@ -678,11 +877,15 @@
       "cam": [
         {
           "view": "front",
-          "zoom": 0.82
+          "zoom": 0.88
         },
         {
           "view": "near",
-          "zoom": 0.95
+          "zoom": 1.04
+        },
+        {
+          "view": "front",
+          "zoom": 0.8
         }
       ],
       "acts": [
@@ -701,6 +904,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "zincCanSection",
+          "on": "兼ねられる"
         }
       ]
     },
@@ -715,12 +923,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
+          "view": "high",
           "zoom": 0.84
         },
         {
+          "view": "front",
+          "zoom": 0.82
+        },
+        {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 0.92
         }
       ],
       "acts": [
@@ -730,6 +942,15 @@
           "at": "center",
           "size": 2,
           "on": 0
+        },
+        {
+          "do": "label",
+          "to": "surfaceCompare",
+          "text": "同じ量の亜鉛",
+          "on": "亜鉛",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -744,12 +965,16 @@
       "speed": 1.07,
       "cam": [
         {
-          "view": "front",
-          "zoom": 0.8
+          "view": "right",
+          "zoom": 0.87
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 0.89
+        },
+        {
+          "view": "high",
+          "zoom": 0.86
         }
       ],
       "acts": [
@@ -759,13 +984,21 @@
           "text": "液体と触れる面が増える",
           "on": "触れる",
           "color": "teal",
-          "up": -0.08,
-          "sec": 3
+          "sec": 2,
+          "up": -0.08
         },
         {
-          "do": "shake",
+          "do": "hide",
           "item": "surfaceCompare",
           "on": "反応"
+        },
+        {
+          "do": "show",
+          "item": "zincPowder",
+          "at": "center",
+          "size": 2.6,
+          "on": "反応",
+          "wait": 0.2
         }
       ],
       "keep": true
@@ -781,12 +1014,16 @@
       "speed": 1.07,
       "cam": [
         {
+          "view": "high",
+          "zoom": 0.89
+        },
+        {
           "view": "front",
-          "zoom": 0.82
+          "zoom": 0.85
         },
         {
           "view": "near",
-          "zoom": 0.95
+          "zoom": 0.97
         }
       ],
       "acts": [
@@ -805,6 +1042,15 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "label",
+          "to": "alkaliIons",
+          "text": "イオンの動きが活発に",
+          "on": "イオン",
+          "color": "y",
+          "sec": 2,
+          "up": -0.08
         }
       ]
     },
@@ -820,11 +1066,15 @@
       "cam": [
         {
           "view": "front",
-          "zoom": 0.84
+          "zoom": 0.91
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 1.08
+        },
+        {
+          "view": "front",
+          "zoom": 0.91
         }
       ],
       "acts": [
@@ -832,7 +1082,7 @@
           "do": "show",
           "item": "zincCanSection",
           "at": "center",
-          "size": 2.4,
+          "size": 2.15,
           "on": 0
         },
         {
@@ -844,8 +1094,21 @@
           "do": "show",
           "item": "alkalineSection",
           "at": "center",
-          "size": 2.4,
+          "size": 2.18,
           "on": "中央",
+          "wait": 0.2
+        },
+        {
+          "do": "hide",
+          "item": "alkalineSection",
+          "on": "誕生"
+        },
+        {
+          "do": "reveal",
+          "item": "alkalineFull",
+          "at": "center",
+          "size": 2.12,
+          "on": "誕生",
           "wait": 0.2
         }
       ]
@@ -862,14 +1125,25 @@
       "cam": [
         {
           "view": "front",
-          "zoom": 0.8
+          "zoom": 0.91
         },
         {
           "view": "near",
-          "zoom": 0.96
+          "zoom": 1.03
+        },
+        {
+          "view": "front",
+          "zoom": 0.83
         }
       ],
       "acts": [
+        {
+          "do": "show",
+          "item": "alkalineSection",
+          "at": "center",
+          "size": 2.3,
+          "on": 0
+        },
         {
           "do": "label",
           "to": "alkalineSection",
@@ -888,8 +1162,7 @@
           "up": -0.08,
           "sec": 3
         }
-      ],
-      "keep": true
+      ]
     },
     {
       "id": "separator",
@@ -902,12 +1175,16 @@
       "speed": 1.07,
       "cam": [
         {
+          "view": "high",
+          "zoom": 0.86
+        },
+        {
           "view": "front",
           "zoom": 0.82
         },
         {
           "view": "near",
-          "zoom": 0.95
+          "zoom": 0.96
         }
       ],
       "acts": [
@@ -926,6 +1203,11 @@
           "color": "teal",
           "up": -0.08,
           "sec": 3
+        },
+        {
+          "do": "shake",
+          "item": "separatorDiagram",
+          "on": "大事な部品"
         }
       ]
     },
@@ -941,20 +1223,37 @@
       "cam": [
         {
           "view": "front",
-          "zoom": 0.84
+          "zoom": 0.88
         },
         {
           "view": "near",
-          "zoom": 0.97
+          "zoom": 1.02
+        },
+        {
+          "view": "front",
+          "zoom": 0.87
         }
       ],
       "acts": [
         {
           "do": "show",
+          "item": "alkalineSection",
+          "at": "center",
+          "size": 2.2,
+          "on": 0
+        },
+        {
+          "do": "hide",
+          "item": "alkalineSection",
+          "on": "今も"
+        },
+        {
+          "do": "reveal",
           "item": "alkalineFull",
           "at": "center",
-          "size": 2.4,
-          "on": 0
+          "size": 2.25,
+          "on": "今も",
+          "wait": 0.15
         }
       ]
     }
@@ -998,5 +1297,10 @@
     ],
     "t": 2,
     "tag": "電池の発明史"
+  },
+  "voice": {
+    "speaker": 13,
+    "name": "青山龍星",
+    "speed": 1.1
   }
 }
