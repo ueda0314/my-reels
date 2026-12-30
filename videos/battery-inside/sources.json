@@ -48,5 +48,80 @@
     "claim": "二酸化マンガン合剤は外側に配置される。",
     "quote": "その外側にセパレーターを介して正極活物質の電解二酸化マンガンと黒鉛との合剤がある",
     "url": "https://kotobank.jp/word/乾電池-49319"
+  },
+  {
+    "claim": "十円硬貨にも銅が用いられている。",
+    "quote": "10円（青銅貨）",
+    "url": "https://kotobank.jp/word/金属貨幣-54305"
+  },
+  {
+    "claim": "亜鉛めっきは鉄のさびを防ぐ。",
+    "quote": "薄鉄板に亜鉛皮膜を施して耐食性を高めたものがトタン板",
+    "url": "https://kotobank.jp/word/トタン板-3160870"
+  },
+  {
+    "claim": "亜鉛は銅より電子を放出する傾向が大きい。",
+    "quote": "Zn（亜鉛）＞Cr（クロム）＞Fe（鉄）＞Cd（カドミウム）＞Co（コバルト）＞Ni（ニッケル）＞Sn（スズ）＞Pb（鉛）＞（H（水素））＞Cu（銅）",
+    "url": "https://kotobank.jp/word/いおん化傾向-3142802"
+  },
+  {
+    "claim": "食塩は水に溶けると電荷を持つイオンに分かれる。",
+    "quote": "NaClは電離して正・負イオンを各1個生ずる",
+    "url": "https://kotobank.jp/word/電解質-102092"
+  },
+  {
+    "claim": "電池の電子は外部導線を通る。",
+    "quote": "電子が導線を通って陽極のほうに流れ",
+    "url": "https://kotobank.jp/word/電池-102568"
+  },
+  {
+    "claim": "1836年のダニエル電池は銅と亜鉛の異なる溶液を使用する。",
+    "quote": "隔膜によって仕切られた2室の一方に硫酸銅CuSO_{4}水溶液と銅Cu板，他方に硫酸亜鉛ZnSO_{4}水溶液と亜鉛Zn板を入れた電池で，1836年",
+    "url": "https://kotobank.jp/word/だにえる電池-3158590"
+  },
+  {
+    "claim": "ダニエル電池では銅イオンが還元され、水素発生が抑えられる。",
+    "quote": "The Daniell cell minimized gas buildup",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966982/"
+  },
+  {
+    "claim": "ダニエル電池は使用上の不便があった。",
+    "quote": "自己放電による消耗が大きく，使用上も不便",
+    "url": "https://kotobank.jp/word/だにえる電池-3158590"
+  },
+  {
+    "claim": "ルクランシェ電池の組成は亜鉛、二酸化マンガン、塩化アンモニウム水溶液。",
+    "quote": "負極活物質に亜鉛Znを、正極活物質に二酸化マンガンMnO_{2}を、電解液に20％塩化アンモニウムNH_{4}Cl水溶液",
+    "url": "https://kotobank.jp/word/るくらんしぇ電池-3175597"
+  },
+  {
+    "claim": "ルクランシェ電池は比較的簡素で低コスト。",
+    "quote": "simplicity and low cost defined this early design",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966982/"
+  },
+  {
+    "claim": "ルクランシェ電池は電報事業で採用された。",
+    "quote": "ベルギーで電報事業にルクランシェ電池が採用された",
+    "url": "https://kotobank.jp/word/ルクランシェ-178464"
+  },
+  {
+    "claim": "マンガン乾電池は亜鉛缶を容器・負極として用いる。",
+    "quote": "コップ状の亜鉛缶を負極活物質と集電用に使用",
+    "url": "https://kotobank.jp/word/乾電池-49319"
+  },
+  {
+    "claim": "水酸化カリウムのアルカリ電解液は高い導電性を持つ。",
+    "quote": "イオンの移動に対する抵抗が少なく、導電率が大きい",
+    "url": "https://kotobank.jp/word/アルカリ蓄電池-3141964"
+  },
+  {
+    "claim": "仕切りは電極の直接接触を防ぎ、電解液を保持する。",
+    "quote": "陽極と陰極を隔離し、電解液を保持するための材料",
+    "url": "https://kotobank.jp/word/セパレーター-3213248"
+  },
+  {
+    "claim": "仕切りは電解液を通じてイオンを移動させる。",
+    "quote": "ensuring ionic transport through it",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6854841/"
   }
 ]
