@@ -70,7 +70,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q 'torch==2.3.1' 'torchaudio==2.3.1' --index-url https://download.pytorch.org/whl/cpu
-          pip install -q budoux==0.7.0 'numpy<2' 'scipy==1.13.1' pillow 'style-bert-vits2==2.5.0' 'huggingface-hub<1' 'transformers<4.45'
+          pip install -q budoux==0.7.0 'setuptools<81' 'numpy<2' 'scipy==1.13.1' pillow 'style-bert-vits2==2.5.0' 'huggingface-hub<1' 'transformers<4.45'
       - name: 既存3Dエンジンの準備
         if: steps.renderer.outputs.blender != 'true'
         run: cd video3d && npm ci --silent && npm i --no-save --silent playwright@1.63.0 && npx playwright install --with-deps chromium

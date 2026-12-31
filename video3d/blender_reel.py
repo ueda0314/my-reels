@@ -105,23 +105,23 @@ def key(obj,frame,loc=None,rotation=None,scale=None):
 
 
 def car(start,end,power,space=False):
-    paint=material("Silver pearlescent paint",(.22,.28,.34),.8,.23)
+    paint=material("Silver pearlescent paint",(.21,.25,.29),.85,.22)
     b=paint.node_tree.nodes.get("Principled BSDF");b.inputs["Coat Weight"].default_value=.8;b.inputs["Coat Roughness"].default_value=.12
-    black=material("Black plastic",(.016,.023,.028),.1,.4);glass=material("Tinted laminated glass",(.018,.045,.066),.35,.13)
+    black=material("Black plastic",(.008,.011,.014),.1,.4);glass=material("Tinted laminated glass",(.006,.012,.018),.18,.095)
     tire=material("Tire tread",(.016,.018,.019),0,.88);rim=material("Machined aluminum",(.53,.57,.60),.83,.25)
     white=material("LED headlamp",(.72,.88,1),.1,.16,3);red=material("Red tail lamp",(.65,.012,.018),.2,.2,1.8)
     root=empty("EV - animated chassis")
-    loft("Sculpted body",[(-1.05,.11,.32,.23),(-.96,.11,.44,.37),(-.71,.10,.46,.43),(-.42,.10,.43,.41),(0,.1,.40,.40),(.40,.10,.37,.42),(.72,.11,.36,.42),(.96,.12,.29,.32),(1.04,.14,.25,.14)],paint,root)
-    loft("Dark glazing",[(-.64,.37,.43,.29),(-.45,.39,.59,.31),(-.24,.39,.72,.31),(.05,.39,.72,.30),(.28,.38,.61,.29),(.46,.37,.40,.32)],glass,root)
-    loft("Roof panel",[(-.31,.657,.68,.22),(-.22,.68,.727,.25),(.02,.68,.727,.25),(.15,.66,.70,.21)],paint,root)
+    loft("Sculpted body",[(-1.10,.11,.34,.28),(-1.01,.11,.43,.40),(-.71,.10,.48,.45),(-.42,.10,.45,.43),(0,.10,.43,.43),(.40,.10,.41,.44),(.72,.11,.39,.44),(.96,.12,.32,.37),(1.08,.14,.28,.25)],paint,root)
+    loft("Dark glazing",[(-.73,.40,.43,.33),(-.53,.42,.56,.34),(-.31,.42,.67,.33),(.06,.42,.67,.32),(.30,.40,.57,.31),(.51,.39,.42,.34)],glass,root)
+    loft("Roof panel",[(-.53,.55,.57,.28),(-.34,.63,.675,.30),(.05,.64,.68,.30),(.28,.56,.58,.29)],paint,root)
     for side in [-1,1]:
-        cube("Front LED",(.94,side*.25,.29),(.055,.20,.047),white,.015,root)
+        cube("Front LED",(.98,side*.25,.32),(.055,.21,.032),white,.012,root)
         cube("Rear LED",(-.98,side*.26,.34),(.048,.21,.052),red,.015,root)
         cube("Mirror",(.23,side*.40,.52),(.12,.13,.065),paint,.026,root)
         cube("Door handle",(-.10,side*.416,.40),(.13,.015,.022),black,.008,root)
         cube("Rocker trim",(-.03,side*.415,.14),(1.14,.032,.045),black,.012,root)
-        cube("B-pillar",(-.12,side*.295,.548),(.045,.027,.245),black,.012,root)
-    cube("Front intake",(.985,0,.165),(.07,.46,.09),black,.025,root)
+        cube("B-pillar",(-.12,side*.322,.540),(.045,.024,.19),black,.012,root)
+    cube("Front intake",(1.045,0,.175),(.07,.51,.095),black,.025,root)
     cube("Rear diffuser",(-1.0,0,.13),(.08,.50,.09),black,.015,root)
     for x in [-.65,.64]:
         for side in [-1,1]:
@@ -157,8 +157,10 @@ def textured(name,m,scale,rough=.5):
 
 
 def road(path,start,end,power):
-    asphalt=textured("Textured asphalt",material("Asphalt",(.045,.048,.052),0,.91),110,.6)
-    grass=textured("Grass verge",material("Grass",(.10,.14,.06),0,.95),50,.4)
+    asphalt=textured("Textured asphalt",material("Asphalt",(.011,.013,.014),0,.91),110,.6)
+    grass=textured("Grass verge",material("Grass",(.022,.042,.012),0,.95),50,.4)
+    for m,lo,hi in [(asphalt,(.007,.009,.010,1),(.032,.037,.04,1)),(grass,(.008,.017,.004,1),(.058,.10,.025,1))]:
+        n=m.node_tree.nodes;l=m.node_tree.links;tex=next(x for x in n if x.type=='TEX_NOISE');r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.2;r.color_ramp.elements[0].color=lo;r.color_ramp.elements[1].position=.8;r.color_ramp.elements[1].color=hi;l.new(tex.outputs['Fac'],r.inputs['Fac']);l.new(r.outputs['Color'],n.get('Principled BSDF').inputs['Base Color'])
     line=material("Road markings",(.76,.78,.77),0,.5);steel=material("Galvanized rail",(.36,.40,.43),.72,.4)
     cube("Road",(0,0,-.07),(130,5,.13),asphalt,.005);cube("Ground",(0,0,-.15),(140,75,.14),grass,0)
     for y in [-2.35,2.35]:cube("Edge paint",(0,y,.005),(120,.045,.01),line,0)
@@ -192,6 +194,11 @@ def camera(scene,start,end,loc1,loc2,target1,target2,lens=50):
     for f,p,t in [(start,loc1,target1),(end,loc2,target2)]:
         o.location=p;o.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler();o.keyframe_insert(data_path="location",frame=f);o.keyframe_insert(data_path="rotation_euler",frame=f)
     linear(o)
+    return o
+
+
+def camera_cut(scene, frame, cam):
+    marker=scene.timeline_markers.new(cam.name,frame=frame);marker.camera=cam
 
 
 def moon():
@@ -256,7 +263,16 @@ def build_scene(spec, start, end, opt, asset):
         # A different tracking angle at each increase in voltage.
         angles=[((3.8,-6.1,2.1),(4.3,-5.8,1.65)),((-4.0,-5.4,2.0),(-3.0,-6.0,1.6)),((4.0,-5.0,1.2),(4.4,-5.4,1.15)),((-3.8,-5.5,1.25),(-2.8,-5.9,1.65)),((2.6,-6.3,3.2),(3.2,-5.6,2.2)),((3.4,-7.2,2.9),(4.4,-6.7,3.0)),((3.2,-7.5,2.3),(4.6,-7.3,3.0))]
         p,q=angles[power];z=.55 if power<5 else 1.05
-        camera(scene,start,end,p,q,(-.6,0,.43),(1.0,0,z),lens=42 if power<5 else 38)
+        cut=start+max(1,round((end-start)*.48));middle=(.05,0,.45 if power<5 else .82)
+        cam1=camera(scene,start,cut,p,q,(-.6,0,.43),middle,lens=54 if power<5 else 46);camera_cut(scene,start,cam1)
+        # Over-the-shoulder chase, low wheel-height and overhead angles alternate.
+        alternate=[((-3.4,-5.4,.82),(-2.6,-5.3,.72)),((2.9,-5.3,.60),(4.0,-5.1,.69)),((-3.2,-4.9,2.9),(-2.2,-5.1,3.5)),((3.6,-5.3,.55),(4.1,-5.1,.84)),((-1.4,-5.1,4.8),(-.4,-5.4,4.3)),((-3.4,-6.6,.8),(-3.0,-6.5,1.4)),((-4.1,-7.0,1.1),(-3.0,-7.2,1.9))]
+        a,b=alternate[power];cut2=end if power<5 else start+max(2,round((end-start)*.75))
+        cam2=camera(scene,cut,cut2,a,b,middle,(.65,0,z),lens=47 if power<5 else 43);camera_cut(scene,cut,cam2)
+        if power>=5 and cut2<end:
+            c,d=((1.8,-7.5,1.2),(2.8,-7.3,2.6)) if power==5 else ((.8,-8.0,4.3),(2.0,-8.3,3.8))
+            cam3=camera(scene,cut2,end,c,d,(.65,0,z),(1.0,0,z+.35),lens=40);camera_cut(scene,cut2,cam3)
+        scene.camera=cam1
     else:
         world(scene,garage=True);garage();light('Studio softbox',(0,-3,6),1750,4);light('Edge softbox',(3,2,3),1100,3)
         if ident=='result':o=motor()
@@ -264,7 +280,7 @@ def build_scene(spec, start, end, opt, asset):
             o=pack('Aged pack',(.40,0,0),True)
             if ident=='twist':pack('Healthy pack',(-.64,0,0))
         else:o=diagnostic();pack('Battery under diagnosis',(-.8,0,0))
-        camera(scene,start,end,(2.1,-4.7,2.6),(1.6,-4.2,2.35),(0,0,.30),(0,0,.36),lens=55)
+        camera(scene,start,end,(2.3,-5.4,2.8),(1.8,-5.0,2.55),(-.20,0,.30),(-.20,0,.36),lens=52)
     return scene
 
 
