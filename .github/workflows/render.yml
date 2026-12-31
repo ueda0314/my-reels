@@ -20,6 +20,10 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   pick:
     runs-on: ubuntu-24.04
@@ -32,9 +36,11 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then s="$SLUG"
+          elif [ "$REF" = refs/heads/ev-blender/preview ]; then s=ev-voltage-cinematic
           else
             git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
             s=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'videos/*/script.json' 'videos/*/items.js' | cut -d/ -f2 | sort -u | grep -v '^sample-' || true)
@@ -53,7 +59,6 @@ jobs:
         slug: ${{ fromJSON(needs.pick.outputs.slugs) }}
     env:
       TTS_BACKEND: style-bert-vits2
-      HF_HOME: ${{ runner.temp }}/huggingface
       SLUG: ${{ matrix.slug }}
       GH_TOKEN: ${{ github.token }}
       TAG: reel-${{ matrix.slug }}-${{ github.run_number }}
@@ -68,9 +73,10 @@ jobs:
           echo "blender=$(jq -r '(.renderer == "blender")' "videos/$SLUG/script.json")" >> "$GITHUB_OUTPUT"
       - name: 道具を入れる
         run: |
+          echo "HF_HOME=$RUNNER_TEMP/huggingface" >> "$GITHUB_ENV"
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q 'torch==2.3.1' 'torchaudio==2.3.1' --index-url https://download.pytorch.org/whl/cpu
-          pip install -q budoux==0.7.0 'setuptools<81' 'numpy<2' 'scipy==1.13.1' pillow 'style-bert-vits2==2.5.0' 'huggingface-hub<1' 'transformers<4.45'
+          pip install -q budoux==0.7.0 'setuptools<81' 'numpy<2' 'scipy==1.13.1' pillow 'fonttools==4.59.0' 'style-bert-vits2==2.5.0' 'huggingface-hub<1' 'transformers<4.45'
       - name: 既存3Dエンジンの準備
         if: steps.renderer.outputs.blender != 'true'
         run: cd video3d && npm ci --silent && npm i --no-save --silent playwright@1.63.0 && npx playwright install --with-deps chromium

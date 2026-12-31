@@ -63,7 +63,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for i,c in enumerate(caps):
             begin=t if i==0 else c['t'];finish=caps[i+1]['t'] if i+1<len(caps) else e
             event(begin,finish,'Subtitle',c['text'])
-    out.write_text(header+'\n'.join(events)+'\n',encoding='utf-8')
+    out.write_text(header.replace('Noto Sans JP','Reel Noto JP')+'\n'.join(events)+'\n',encoding='utf-8')
+
+
+def subtitle_font(out):
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    directory=out/'subtitle-fonts';directory.mkdir(exist_ok=True)
+    font=instantiateVariableFont(TTFont(HERE/'NotoSansJP.ttf'),{'wght':900},inplace=True)
+    for name,value in [(1,'Reel Noto JP'),(2,'Bold'),(4,'Reel Noto JP Bold'),(6,'ReelNotoJP-Bold'),(16,'Reel Noto JP'),(17,'Bold')]:
+        font['name'].setName(value,name,3,1,0x409);font['name'].setName(value,name,1,0,0)
+    font.save(directory/'ReelNotoJP-Bold.ttf')
 
 
 def engine_effects(timed,path):
@@ -96,13 +106,13 @@ def mix(timed,out):
 def main():
     p=argparse.ArgumentParser();p.add_argument('slug');p.add_argument('--fps',type=int,default=24);p.add_argument('--width',type=int,default=1080);p.add_argument('--height',type=int,default=1920);opt=p.parse_args()
     directory=ROOT/'videos'/opt.slug;out=directory/'out';timed=json.loads((out/'timed.json').read_text(encoding='utf-8'))
-    subtitles(timed,out/'overlay.ass');mix(timed,out)
+    subtitles(timed,out/'overlay.ass');subtitle_font(out);mix(timed,out)
     count=round(timed['total']*opt.fps);missing=[i for i in range(1,count+1) if not (out/'blender-frames'/f'{i:05d}.jpg').is_file()]
     if missing:raise SystemExit(f'Blender frames missing: {len(missing)} (first {missing[:5]})')
     # Relative filter paths avoid Windows drive-letter escaping and preserve Japanese font names.
     saved=Path.cwd();os.chdir(out)
     try:
-        run('ffmpeg','-y','-v','error','-framerate',opt.fps,'-start_number','1','-i','blender-frames/%05d.jpg','-i','mix.wav','-vf',f'scale={opt.width}:{opt.height}:flags=lanczos,ass=overlay.ass:fontsdir=../../../video3d','-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',f'{opt.slug}.mp4')
+        run('ffmpeg','-y','-v','error','-framerate',opt.fps,'-start_number','1','-i','blender-frames/%05d.jpg','-i','mix.wav','-vf',f'scale={opt.width}:{opt.height}:flags=lanczos,ass=overlay.ass:fontsdir=subtitle-fonts','-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',f'{opt.slug}.mp4')
     finally:os.chdir(saved)
     run('ffmpeg','-v','error','-xerror','-i',out/f'{opt.slug}.mp4','-f','null','-')
     run(sys.executable,ROOT/'pipeline'/'thumb.py',directory/'script.json',out/f'{opt.slug}.mp4',out/f'{opt.slug}.jpg')

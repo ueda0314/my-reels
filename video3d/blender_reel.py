@@ -111,6 +111,13 @@ def car(start,end,power,space=False):
     tire=material("Tire tread",(.016,.018,.019),0,.88);rim=material("Machined aluminum",(.53,.57,.60),.83,.25)
     white=material("LED headlamp",(.72,.88,1),.1,.16,3);red=material("Red tail lamp",(.65,.012,.018),.2,.2,1.8)
     root=empty("EV - animated chassis")
+    if not space and power<5:
+        shadow=bpy.data.materials.new('Soft contact shadow');shadow.use_nodes=True;n=shadow.node_tree.nodes;l=shadow.node_tree.links;n.clear()
+        coords=n.new('ShaderNodeTexCoord');distance=n.new('ShaderNodeVectorMath');distance.operation='DISTANCE';distance.inputs[1].default_value=(.5,.5,0)
+        ramp=n.new('ShaderNodeMapRange');ramp.inputs['From Min'].default_value=.15;ramp.inputs['From Max'].default_value=.52;ramp.inputs['To Min'].default_value=.67;ramp.inputs['To Max'].default_value=0
+        trans=n.new('ShaderNodeBsdfTransparent');dark=n.new('ShaderNodeBsdfDiffuse');dark.inputs['Color'].default_value=(.002,.003,.004,1);mix=n.new('ShaderNodeMixShader');out=n.new('ShaderNodeOutputMaterial')
+        l.new(coords.outputs['Generated'],distance.inputs[0]);l.new(distance.outputs['Value'],ramp.inputs['Value']);l.new(ramp.outputs[0],mix.inputs[0]);l.new(trans.outputs[0],mix.inputs[1]);l.new(dark.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],out.inputs['Surface'])
+        bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0,.009));o=bpy.context.object;o.name='Ground contact shadow';o.parent=root;o.scale=(2.45,1.12,1);assign(o,shadow)
     loft("Sculpted body",[(-1.10,.11,.34,.28),(-1.01,.11,.43,.40),(-.71,.10,.48,.45),(-.42,.10,.45,.43),(0,.10,.43,.43),(.40,.10,.41,.44),(.72,.11,.39,.44),(.96,.12,.32,.37),(1.08,.14,.28,.25)],paint,root)
     loft("Dark glazing",[(-.73,.40,.43,.33),(-.53,.42,.56,.34),(-.31,.42,.67,.33),(.06,.42,.67,.32),(.30,.40,.57,.31),(.51,.39,.42,.34)],glass,root)
     loft("Roof panel",[(-.53,.55,.57,.28),(-.34,.63,.675,.30),(.05,.64,.68,.30),(.28,.56,.58,.29)],paint,root)
@@ -143,6 +150,11 @@ def car(start,end,power,space=False):
         for i in range(24):
             a=cube("Hot fragment",(-.65+rng.uniform(-.2,.2),rng.uniform(-.55,.55),rng.uniform(.05,.26)),(.05+rng.random()*.17,.012,.012),sparkmat,.002,root)
             t=start+int(rng.random()*max(1,end-start-8));key(a,start,scale=(0,0,0));key(a,t,scale=(1,1,1));key(a,min(t+9,end),loc=(-1.8-rng.random()*.7,rng.uniform(-.8,.8),rng.uniform(.05,.7)),scale=(.05,.05,.05));linear(a)
+        # Translucent billowing tire smoke expands behind the car as it accelerates.
+        smoke=bpy.data.materials.new('Tire smoke');smoke.use_nodes=True;n=smoke.node_tree.nodes;l=smoke.node_tree.links;n.clear();tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=4;tex.inputs['Detail'].default_value=3
+        volume=n.new('ShaderNodeVolumePrincipled');volume.inputs['Color'].default_value=(.72,.76,.79,1);multiply=n.new('ShaderNodeMath');multiply.operation='MULTIPLY';multiply.inputs[1].default_value=.50;l.new(tex.outputs['Fac'],multiply.inputs[0]);l.new(multiply.outputs[0],volume.inputs['Density']);output=n.new('ShaderNodeOutputMaterial');l.new(volume.outputs[0],output.inputs['Volume'])
+        for i in range(5):
+            p=sphere('Rolling smoke',(-.82-i*.09,(-1)**i*.30,.12+i*.025),(.20,.12,.10),smoke,root);key(p,start,scale=(.14,.09,.06));key(p,end,loc=(-1.5-i*.13,(-1)**i*.38,.20+i*.03),scale=(.40,.25,.19));linear(p)
     z0=0;z1=0;tilt=0
     if power>=5:z1=1.4;tilt=-.36
     if space:z0=.4;z1=1.45;tilt=-.3
@@ -253,12 +265,15 @@ def build_scene(spec, start, end, opt, asset):
     elif hasattr(scene,'eevee'):scene.eevee.taa_render_samples=opt.samples
     if hasattr(scene.render,'use_motion_blur'):scene.render.use_motion_blur=True;scene.render.motion_blur_shutter=.35
     scene.view_settings.view_transform='AgX'
+    scene.view_settings.exposure=-.28
     power={'hook':0,'v400':1,'v800':2,'v1600':3,'v3200':4,'v6400':5,'predict':6}.get(ident)
     if power is not None:
         space=ident=='predict';world(scene,space=space)
         if space:moon()
         else:road(asset,start,end,power)
         light('Sun key',(2,-4,6),1850,5);light('Rim light',(-4,3,3),1400,4)
+        if power>=4:
+            scene.use_nodes=True;n=scene.node_tree.nodes;l=scene.node_tree.links;n.clear();layers=n.new('CompositorNodeRLayers');glow=n.new('CompositorNodeGlare');glow.glare_type='FOG_GLOW';output=n.new('CompositorNodeComposite');l.new(layers.outputs['Image'],glow.inputs['Image']);l.new(glow.outputs['Image'],output.inputs['Image'])
         car(start,end,power,space)
         # A different tracking angle at each increase in voltage.
         angles=[((3.8,-6.1,2.1),(4.3,-5.8,1.65)),((-4.0,-5.4,2.0),(-3.0,-6.0,1.6)),((4.0,-5.0,1.2),(4.4,-5.4,1.15)),((-3.8,-5.5,1.25),(-2.8,-5.9,1.65)),((2.6,-6.3,3.2),(3.2,-5.6,2.2)),((3.4,-7.2,2.9),(4.4,-6.7,3.0)),((3.2,-7.5,2.3),(4.6,-7.3,3.0))]
@@ -298,6 +313,9 @@ def main():
         bpy.context.window.scene=scene
         if opt.preview:
             scene.frame_set((scene.frame_start+scene.frame_end)//2);scene.render.filepath=str(previews/f'{scene.name}.jpg');bpy.ops.render.render(write_still=True)
+        elif not opt.resume:
+            # Animation rendering retains the engine state between successive frames.
+            scene.render.filepath=str(frames/'#####');bpy.ops.render.render(animation=True)
         else:
             for f in range(scene.frame_start,scene.frame_end+1):
                 path=frames/f'{f:05d}.jpg'
