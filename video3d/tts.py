@@ -23,10 +23,11 @@ def post(path, body=None):
 
 
 DRAFT = os.environ.get("DRAFT") == "1"  # 声なしの下書き（VOICEVOX が無い所で、絵と動きだけ確かめる）
+STYLE_VOICE = os.environ.get("TTS_BACKEND", "style-bert-vits2") == "style-bert-vits2"
 
 
 def query(text, spk):
-    if DRAFT:  # 1文字 約0.13秒、句読点で間を空ける、として見積もる
+    if DRAFT or STYLE_VOICE:  # 概算時刻を実際の音声の長さに合わせる
         return {"accent_phrases": [{"moras": [{"vowel_length": 0.35 if c in "、。？！" else 0.135}]} for c in text]}
     return json.loads(post(f"/audio_query?speaker={spk}&text=" + urllib.parse.quote(text)))
 
@@ -95,11 +96,16 @@ def main(slug):
         q.update(speedScale=speed, prePhonemeLength=LEAD * speed, postPhonemeLength=0.08)
         if s["id"] == "hook":
             q["intonationScale"] = 1.15
-        key = hashlib.sha256(json.dumps([DRAFT, v["speaker"], q], ensure_ascii=False).encode()).hexdigest()[:24]
+        style = s.get("voice_style", v.get("style", "Happy"))
+        weight = s.get("voice_weight", v.get("style_weight", 1.35))
+        key = hashlib.sha256(json.dumps([DRAFT, STYLE_VOICE, v["speaker"], text, q, style, weight], ensure_ascii=False).encode()).hexdigest()[:24]
         c = f"{out}/cache/{key}.wav"
         if not os.path.exists(c):
             if DRAFT:
                 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{total + 0.15:.3f}", c], check=True)
+            elif STYLE_VOICE:
+                from style_voice import synthesize
+                synthesize(text, c, speed=speed, style=style, weight=weight)
             else:
                 open(c, "wb").write(post(f"/synthesis?speaker={v['speaker']}", json.dumps(q).encode()))
         open(f"{out}/vo{i}.wav", "wb").write(open(c, "rb").read())
@@ -138,7 +144,7 @@ def main(slug):
         e.update(start=round(t, 3), dur=round(dur, 3), len=round(ln, 3), acts=sorted(acts, key=lambda a: a["t"]), caps=caps)
         timed.append(e)
         t += ln
-    credit = f"VOICEVOX:{v['name']}"
+    credit = "Style-Bert-VITS2 / jvnv-M2-jp (JVNV, CC BY-SA 4.0)" if STYLE_VOICE else f"VOICEVOX:{v['name']}"
     json.dump({"slug": slug, "total": round(t, 3), "credit": credit, "citation": cit, "button": o["button"], "accent": cfg["accent"],
                "bgm": sp.get("bgm", cfg["bgm"]), "cast": sp.get("cast", {}), "set": sp.get("set", "stage"), "answer": sp.get("answer"), "scenes": timed},
               open(f"{out}/timed.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
