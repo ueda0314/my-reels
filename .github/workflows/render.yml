@@ -84,7 +84,11 @@ jobs:
         if: steps.renderer.outputs.blender == 'true'
         run: |
           sudo apt-get install -y -q libgl1-mesa-dri libxrender1 libxi6 libxkbcommon-x11-0 libsm6 libxfixes3 xvfb
-          curl --fail --retry 3 -L https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          archive="$RUNNER_TEMP/blender.tar.xz"
+          for mirror in https://mirror.blender.org https://mirrors.ocf.berkeley.edu/blender https://mirror.clarkson.edu/blender https://plug-mirror.rcac.purdue.edu/blender; do
+            if curl --fail --retry 2 --connect-timeout 20 -L "$mirror/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz" -o "$archive" && printf '%s  %s\n' 975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845 "$archive" | sha256sum --check; then break; fi
+          done
+          printf '%s  %s\n' 975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845 "$archive" | sha256sum --check
           tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
       - name: JVNV 男性日本語モデルを準備
