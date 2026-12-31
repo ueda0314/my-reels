@@ -1,0 +1,502 @@
+{
+  "template": "explain",
+  "title": "EVの電圧を倍にし続けたら？",
+  "set": "highway",
+  "fictional_voltage_steps": {
+    "base": 400,
+    "scenes": [
+      "v400",
+      "v800",
+      "v1600",
+      "v3200",
+      "v6400",
+      "predict"
+    ]
+  },
+  "voice": {
+    "style": "Happy",
+    "style_weight": 1.55,
+    "speed": 1.17
+  },
+  "bgm": "serious",
+  "scenes": [
+    {
+      "id": "hook",
+      "say": "もしもEVの電圧を倍にし続けたら、月まで行ける！？",
+      "head": [
+        "PR｜ゴイク電池",
+        "EVの電圧を倍に！"
+      ],
+      "hl": 1,
+      "set": "highway",
+      "cam": [
+        "low",
+        {
+          "view": "near",
+          "on": 1.4,
+          "zoom": 1.2
+        }
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "sport",
+          "at": "center",
+          "size": 1.05,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "sport",
+          "to": [
+            0.18,
+            0,
+            0
+          ],
+          "on": 1.1,
+          "sec": 0.8,
+          "grounded": true
+        },
+        {
+          "do": "label",
+          "text": "架空実験スタート",
+          "to": "sport",
+          "on": 0.8,
+          "color": "y"
+        }
+      ],
+      "yomi": "もしもイーブイの電圧を倍にし続けたら、月まで行ける！？"
+    },
+    {
+      "id": "v400",
+      "say": "まずは四百ボルト！電気自動車が走り出す！",
+      "head": [
+        "PR｜架空の実験",
+        "400V"
+      ],
+      "hl": 1,
+      "set": "highway",
+      "cam": [
+        "left",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "run4",
+          "at": "center",
+          "size": 1.03,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "run4",
+          "to": [
+            0.45,
+            0,
+            0
+          ],
+          "on": 1,
+          "sec": 1.2,
+          "grounded": true
+        },
+        {
+          "do": "shake",
+          "item": "run4",
+          "on": 2
+        }
+      ]
+    },
+    {
+      "id": "v800",
+      "say": "八百ボルト！勢いよく加速だ！",
+      "head": [
+        "PR｜架空の実験",
+        "800V"
+      ],
+      "hl": 1,
+      "set": "highway",
+      "cam": [
+        "low",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "run8",
+          "at": "center",
+          "size": 1.03,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "run8",
+          "to": [
+            0.38,
+            0,
+            0
+          ],
+          "on": 0.7,
+          "sec": 0.7,
+          "grounded": true
+        },
+        {
+          "do": "shake",
+          "item": "run8",
+          "on": 1.6
+        }
+      ]
+    },
+    {
+      "id": "v1600",
+      "say": "千六百ボルト！風を切って猛スピード！",
+      "head": [
+        "PR｜架空の実験",
+        "1,600V"
+      ],
+      "hl": 1,
+      "set": "highway",
+      "cam": [
+        "left",
+        "low"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "run16",
+          "at": "center",
+          "size": 1.03,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "run16",
+          "to": [
+            0.5,
+            0,
+            0
+          ],
+          "on": 0.6,
+          "sec": 0.55,
+          "grounded": true
+        },
+        {
+          "do": "shake",
+          "item": "run16",
+          "on": 1.6
+        }
+      ]
+    },
+    {
+      "id": "v3200",
+      "say": "三千二百ボルト！タイヤに火花、まるでロケット！",
+      "head": [
+        "PR｜架空の実験",
+        "3,200V"
+      ],
+      "hl": 1,
+      "set": "highway",
+      "cam": [
+        "high",
+        "low"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "run32",
+          "at": "center",
+          "size": 1.03,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "run32",
+          "to": [
+            0.48,
+            0.12,
+            0
+          ],
+          "on": 0.8,
+          "sec": 0.6
+        },
+        {
+          "do": "shake",
+          "item": "run32",
+          "on": 2
+        }
+      ]
+    },
+    {
+      "id": "v6400",
+      "say": "六千四百ボルト！車体が宙に浮いたー！",
+      "head": [
+        "PR｜架空の実験",
+        "6,400V"
+      ],
+      "hl": 1,
+      "set": "highway",
+      "cam": [
+        "far",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "launch",
+          "at": "center",
+          "size": 1.03,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "launch",
+          "to": [
+            0.2,
+            0.8,
+            0
+          ],
+          "on": 0.7,
+          "sec": 1.2
+        },
+        {
+          "do": "shake",
+          "item": "launch",
+          "on": 1.8
+        }
+      ],
+      "voice_style": "Surprise"
+    },
+    {
+      "id": "predict",
+      "say": "一万二千八百ボルト！宇宙へ発射、月まで到着だー！",
+      "head": [
+        "PR｜架空の実験",
+        "12,800V"
+      ],
+      "hl": 1,
+      "set": "space",
+      "cam": [
+        "far",
+        "left"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "orbital",
+          "at": "left",
+          "size": 0.85,
+          "on": 0,
+          "grounded": true
+        },
+        {
+          "do": "move",
+          "item": "orbital",
+          "to": [
+            0.4,
+            0.4,
+            0
+          ],
+          "on": 0.9,
+          "sec": 1.1
+        },
+        {
+          "do": "shake",
+          "item": "orbital",
+          "on": 2.3
+        }
+      ],
+      "voice_style": "Surprise"
+    },
+    {
+      "id": "result",
+      "say": "……なんてことにはなりません！現実はモーターや回路に限界があります。",
+      "head": [
+        "PR｜現実に戻ると",
+        "電気回路にも限界"
+      ],
+      "hl": 1,
+      "set": "garage",
+      "cam": [
+        "near",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "failedmotor",
+          "at": "center",
+          "size": 1.55,
+          "on": 0
+        },
+        {
+          "do": "shake",
+          "item": "failedmotor",
+          "on": 0.8
+        },
+        {
+          "do": "label",
+          "text": "定格・保護回路",
+          "to": "failedmotor",
+          "on": 2,
+          "color": "red"
+        }
+      ],
+      "voice_style": "Neutral",
+      "voice_weight": 1.1
+    },
+    {
+      "id": "twist",
+      "say": "充電池も、熱や充放電の積み重ねで劣化していくんです。",
+      "head": [
+        "PR｜充電池の寿命",
+        "劣化は少しずつ"
+      ],
+      "hl": 1,
+      "set": "garage",
+      "cam": [
+        "front",
+        "high"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "healthypack",
+          "at": "left",
+          "size": 1.35,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "wornpack",
+          "at": "right",
+          "size": 1.35,
+          "on": 1
+        },
+        {
+          "do": "label",
+          "text": "劣化",
+          "to": "wornpack",
+          "on": 2,
+          "color": "red"
+        }
+      ],
+      "voice_style": "Neutral"
+    },
+    {
+      "id": "question",
+      "say": "その充電池、あとどれくらい使えるのか。どう調べる？",
+      "head": [
+        "PR｜電池の健康度",
+        "診断が必要！"
+      ],
+      "hl": 1,
+      "set": "garage",
+      "cam": [
+        "right",
+        "near"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "wornpack",
+          "at": "center",
+          "size": 1.8,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "magnifier",
+          "at": "right",
+          "size": 0.75,
+          "on": 1.1
+        },
+        {
+          "do": "shake",
+          "item": "wornpack",
+          "on": 2
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "say": "ゴイク電池のバッテリー診断機、バッテリーアーツ！電池の健康度を診断します。",
+      "head": [
+        "PR｜ゴイク電池",
+        "BATTERY ARTZ"
+      ],
+      "hl": 1,
+      "set": "garage",
+      "cam": [
+        "front",
+        "left"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "diagnostic",
+          "at": "center",
+          "size": 1.5,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "healthypack",
+          "at": "left",
+          "size": 0.95,
+          "on": 1
+        },
+        {
+          "do": "label",
+          "text": "SOH｜健康度",
+          "to": "diagnostic",
+          "on": 2.5,
+          "color": "teal"
+        }
+      ],
+      "yomi": "ゴイク電池のバッテリー診断機、バッテリーアーツ！電池の健康度を診断します。"
+    }
+  ],
+  "citation": {
+    "say": "ゴイク電池の公式サイトをチェック！",
+    "text": "ゴイク電池 BATTERY ARTZ<br>EV電圧：PMC11902689<br>電池劣化：PMC4526891<br>音声：JVNV (CC BY-SA 4.0)",
+    "note": "広告｜ゴイク電池株式会社。前半は架空のCG。診断機の絵はイメージです。対象電池は公式サイトへ。",
+    "urls": [
+      "https://goiku.com/products/battery-diagnostic-system/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11902689/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526891/",
+      "https://arxiv.org/abs/2406.14934"
+    ]
+  },
+  "outro": {
+    "say": "詳しくはゴイク電池で検索！",
+    "head": [
+      "広告｜ゴイク電池",
+      "詳しくは公式サイト"
+    ],
+    "button": "goiku.com"
+  },
+  "caption": "【広告・PR｜ゴイク電池株式会社】\nEVの電圧を倍にし続けたら、月まで行ける！？ 400V → 800V → 1,600V → 3,200V → 6,400V → 12,800V（架空設定）。\n実際の走行性能や診断結果を示す映像ではありません。モーターや回路には限界があり、充電池は使用条件によって劣化します。\nゴイク電池のバッテリー診断機 BATTERY ARTZ は電池の健康度（SOH）を診断します。\nhttps://goiku.com/products/battery-diagnostic-system/\n音声：Style-Bert-VITS2 / jvnv-M2-jp（JVNV、CC BY-SA 4.0） https://huggingface.co/litagin/style_bert_vits2_jvnv\n音声素材のクレジット：litagin / Style-Bert-VITS2 JVNVモデル、JVNV corpus（Detai Xin, Junfeng Jiang, Shinnosuke Takamichi, Yuki Saito, Akiko Aizawa, Hiroshi Saruwatari）。合成・編集した音声はCC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/",
+  "hashtags": [
+    "PR",
+    "ゴイク電池",
+    "充電池",
+    "EV",
+    "もしも実験"
+  ],
+  "thumb": {
+    "q": [
+      "EVの電圧を",
+      "倍にし続けたら？"
+    ],
+    "t": 16,
+    "tag": "広告｜ゴイク電池",
+    "stamp": "架空実験"
+  },
+  "renderer": "blender"
+}

@@ -87,10 +87,25 @@ def check(path):
         if not q:
             bad.append("sources.json（資料の原文の引用）がありません")
         have = set(nums(" ".join(x.get("quote", "") for x in q)))
+        # 架空の倍増実験だけは、出典の開始値から計算した電圧を場面ごとに検証する。
+        voltage_steps = sp.get("fictional_voltage_steps", {})
+        if voltage_steps:
+            base = voltage_steps.get("base")
+            steps = voltage_steps.get("scenes", [])
+            if type(base) is not int or base <= 0 or str(base) not in have or not isinstance(steps, list) or len(set(steps)) != len(steps) or any(x not in ids for x in steps):
+                bad.append("架空電圧の開始値・場面は出典と台本に一致させる")
+                voltage_steps = {}
         for s in sc:
             t = s["say"] + " " + " ".join(s.get("head", [])) + " " + " ".join(str(b.get("value", "")) + " " + str(b.get("text", "")) for a in s.get("acts", []) for b in a.get("bars", [])) + " " + " ".join(str(a.get("text", "")) for a in s.get("acts", []))
             t = re.sub(r"(第|その|材料|ヒント|No\.?)\s*\d+|\d+\s*(つ|位|番目)", " ", unicodedata.normalize("NFKC", t))
-            miss = sorted({x for x in nums(t) if x not in have})
+            allowed = have
+            if voltage_steps and s["id"] in steps:
+                expected = base * (2 ** steps.index(s["id"]))
+                if not any("架空" in h for h in s.get("head", [])) or f"{expected:,}V" not in s.get("head", []):
+                    bad.append(f"場面「{s['id']}」: 架空の電圧を {expected:,}V と表示する")
+                else:
+                    allowed = have | {str(expected)}
+            miss = sorted({x for x in nums(t) if x not in allowed})
             if miss:
                 bad.append(f"場面「{s['id']}」: 数字 {'・'.join(miss)} が sources.json の引用に見つかりません")
     return bad

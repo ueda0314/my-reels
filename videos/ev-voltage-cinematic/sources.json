@@ -1,0 +1,27 @@
+[
+  {
+    "claim": "EVの例となる電圧",
+    "quote": "Typically, BEVs employ 400 V battery packs, but recent technological advancements have seen the introduction of 800 V systems",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11902689/"
+  },
+  {
+    "claim": "EVモーターは出力制限を持つ",
+    "quote": "The output torque is limited by the maximum power",
+    "url": "https://arxiv.org/abs/2406.14934"
+  },
+  {
+    "claim": "温度の上昇は電池の劣化を加速する",
+    "quote": "increasing the operating temperature increases the degradation rates of all components in the LiB",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526891/"
+  },
+  {
+    "claim": "製品名",
+    "quote": "バッテリー診断機\nBATTERY ARTZ",
+    "url": "https://goiku.com/products/battery-diagnostic-system/"
+  },
+  {
+    "claim": "電池の健康度",
+    "quote": "電池の健康度(寿命)を表します。",
+    "url": "https://goiku.com/products/battery-diagnostic-system/"
+  }
+]

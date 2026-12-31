@@ -41,3 +41,6 @@ www.cdc.gov
 # ===== 辞典（編集者がいるもの） =====
 www.britannica.com
 kotobank.jp
+
+# ゴイク電池公式（ユーザー指定）
+goiku.com

@@ -6,10 +6,10 @@ name: render
 # - 手動: Actions → render → Run workflow で slug を書く（例 sample-quiz）
 on:
   push:
-    branches: [main]
-    paths: ["videos/*/script.json", "videos/*/items.js"]
+    branches: [main, 'ev-blender/**']
+    paths: ["videos/*/script.json", "videos/*/items.js", ".github/workflows/render.yml", "settings.json", "video3d/**"]
   pull_request:
-    paths: ["videos/**", "video3d/**"]
+    paths: ["videos/**", "video3d/**", "settings.json", ".github/workflows/render.yml", "pipeline/check_script.py"]
   workflow_dispatch:
     inputs:
       slug:
@@ -46,16 +46,14 @@ jobs:
     needs: pick
     if: needs.pick.outputs.slugs != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
         slug: ${{ fromJSON(needs.pick.outputs.slugs) }}
-    services:
-      voicevox:
-        image: voicevox/voicevox_engine:cpu-0.26.2
-        ports: ["50021:50021"]
     env:
+      TTS_BACKEND: style-bert-vits2
+      HF_HOME: ${{ runner.temp }}/huggingface
       SLUG: ${{ matrix.slug }}
       GH_TOKEN: ${{ github.token }}
       TAG: reel-${{ matrix.slug }}-${{ github.run_number }}
@@ -63,23 +61,45 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - id: renderer
+        run: |
+          echo "blender=$(jq -r '(.renderer == "blender")' "videos/$SLUG/script.json")" >> "$GITHUB_OUTPUT"
       - name: 道具を入れる
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q budoux==0.7.0 numpy pillow
-          cd video3d && npm ci --silent && npm i --no-save --silent playwright@1.63.0 && npx playwright install --with-deps chromium
-      - name: VOICEVOX を待つ
-        run: for i in $(seq 1 60); do curl -sf localhost:50021/version && exit 0; sleep 2; done; exit 1
+          pip install -q 'torch==2.3.1' 'torchaudio==2.3.1' --index-url https://download.pytorch.org/whl/cpu
+          pip install -q budoux==0.7.0 'numpy<2' 'scipy==1.13.1' pillow 'style-bert-vits2==2.5.0' 'huggingface-hub<1' 'transformers<4.45'
+      - name: 既存3Dエンジンの準備
+        if: steps.renderer.outputs.blender != 'true'
+        run: cd video3d && npm ci --silent && npm i --no-save --silent playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Blender 4.5 LTS の準備
+        if: steps.renderer.outputs.blender == 'true'
+        run: |
+          sudo apt-get install -y -q libgl1-mesa-dri libxrender1 libxi6 libxkbcommon-x11-0 libsm6 libxfixes3 xvfb
+          curl --fail --retry 3 -L https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+      - name: JVNV 男性日本語モデルを準備
+        run: python3 video3d/style_voice.py
       - name: チェックだけ（プルリクエスト）
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.renderer.outputs.blender != 'true'
         run: |
           python3 pipeline/check_script.py "videos/$SLUG/script.json" | tee -a "$GITHUB_STEP_SUMMARY"; r=${PIPESTATUS[0]}
           [ "$r" = 0 ] || exit 1
           cd video3d && python3 tts.py "$SLUG" && { python3 check.py "$SLUG" || r=1; }
           cat "../videos/$SLUG/out/check.md" >> "$GITHUB_STEP_SUMMARY"; node shot.js "$SLUG" sheet; exit $r
       - name: 動画を作る
-        if: github.event_name != 'pull_request'
+        if: steps.renderer.outputs.blender != 'true' && github.event_name != 'pull_request'
         run: bash video3d/build.sh "$SLUG"
+      - name: Blenderで動画を作る
+        if: steps.renderer.outputs.blender == 'true'
+        env:
+          BLENDER_WIDTH: 720
+          BLENDER_HEIGHT: 1280
+          BLENDER_FPS: 24
+        run: xvfb-run -a bash video3d/build_blender.sh "$SLUG"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -87,12 +107,14 @@ jobs:
           path: |
             videos/${{ matrix.slug }}/out/*.mp4
             videos/${{ matrix.slug }}/out/*.jpg
+            videos/${{ matrix.slug }}/out/*.caption.txt
             videos/${{ matrix.slug }}/out/check.md
             videos/${{ matrix.slug }}/out/sheet
+            videos/${{ matrix.slug }}/out/blender-sheet
           retention-days: 14
           if-no-files-found: ignore
       - name: 【確認】Issue を出す
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           d="videos/$SLUG/out"
           gh release create "$TAG" "$d/$SLUG.mp4" "$d/$SLUG.jpg" "$d/$SLUG.caption.txt" --title "$SLUG" --notes "確認用の動画です。【確認】Issue で /approve したときだけ投稿されます。" --prerelease
