@@ -1,0 +1,57 @@
+[
+  {
+    "claim": "単3アルカリの公称電圧",
+    "quote": "アルカリ・マンガン電池 | LR 6 | AM 3 | 1.5",
+    "url": "https://www.jstage.jst.go.jp/article/itej1978/33/5/33_5_395/_pdf"
+  },
+  {
+    "claim": "単3容量の規格例・九ボルト火災警報器",
+    "quote": "単3 | LR 6 | 14.5 | 50.5 | 25 | 1500",
+    "url": "https://www.jstage.jst.go.jp/article/itej1978/33/5/33_5_395/_pdf"
+  },
+  {
+    "claim": "9Vの用途例",
+    "quote": "なお，単6を6本積層化した006 P型（9 V）の電池は，米国で煙探知器の電源として大量に使用されている。",
+    "url": "https://www.jstage.jst.go.jp/article/itej1978/33/5/33_5_395/_pdf"
+  },
+  {
+    "claim": "家庭用電源と充電電圧",
+    "quote": "一般家庭等にEV充電器を設置する場合、受変電設備（キュービクル）を設置せず低圧（100V又は200V）で受電している",
+    "url": "https://www.meti.go.jp/shingikai/mono_info_service/charging_infrastructure/pdf/007_03_00.pdf"
+  },
+  {
+    "claim": "IH",
+    "quote": "ＩＨクッキングヒーター 単相、２００Ｖ、５０／６０Ｈｚ、５.８ｋＷ（最大）",
+    "url": "https://www.meti.go.jp/policy/consumer/seian/denan/kaishaku/taishou_hitaishou/20080421/hood_shuunou_ih_cooking_heater_sys.pdf"
+  },
+  {
+    "claim": "車の電圧",
+    "quote": "48Vバッテリーは400V以上の高電圧をDC-DCコンバーターで48Vに降圧して充電。 12V電池を廃止し、48V系に移行",
+    "url": "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/01sdv_wg/pdf/r6dx01sdv3.pdf"
+  },
+  {
+    "claim": "地下鉄",
+    "quote": "第三軌条方式　DC750V（550〜975V）",
+    "url": "https://www.meti.go.jp/meti_lib/report/2021FY/000216.pdf"
+  },
+  {
+    "claim": "通勤鉄道",
+    "quote": "電気鉄道として、当初の電車線路の電圧には直流600V、750Vの低圧が採用されていた。しかし、速度の向上、車体の大型化のために大出力の車両が必要になり、1,500Vが標準方式となった。",
+    "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/dengikaishakukaisetsu.pdf"
+  },
+  {
+    "claim": "東海道新幹線",
+    "quote": "高速大出力の電気鉄道に向いた商用周波単相交流25,000V方式が採用された。",
+    "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/260718-25.pdf"
+  },
+  {
+    "claim": "Colossus推計ピーク電力",
+    "quote": "xAI’s Colossus, used 200,000 AI chips, had a hardware cost of $7B, and required 300 MW of power",
+    "url": "https://arxiv.org/html/2504.16026v1"
+  },
+  {
+    "claim": "ピーク電力の定義",
+    "quote": "our methods assess theoretical peak power usage when all the processors are fully utilized and not power consumption.",
+    "url": "https://arxiv.org/html/2504.16026v1"
+  }
+]

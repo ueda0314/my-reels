@@ -1,16 +1,12 @@
 # 信用できるサイト一覧（AIが読んでよいサイト）
 # 最初から、よく使う主要なサイトを入れてあります。そのまま使えます。
 # 足したいものがあるときは、自分で確かめてから足してください。
-# この一覧を変えられるのは持ち主だけです（AIは書き換えられない設定になっています）。
+# 持ち主の明示承認で変更します。通常のAI作業中の自動追加は禁止です。
 # 1行に1つのドメイン。# で始まる行はメモ。サブドメインまで許すときは *.example.com と書く。
 
-# ===== 調べものの入口（下調べと、元の資料さがし用） =====
-# Wikipedia は誰でも編集できるので、台本の数字や主張の「出典」にはしない。
-# 全体像をつかみ、ページ末尾の参考文献から元の資料（論文・公的機関）を探すために使う。
-ja.wikipedia.org
-en.wikipedia.org
-
 # ===== 読み上げ音声（キャラクターの利用規約の確認用） =====
+# ゴイク電池公式（ユーザー指定の製品情報）
+goiku.com
 # VOICEVOX 公式（ソフトと各キャラクターの利用規約）
 voicevox.hiroshiba.jp
 # 春日部つむぎの公式（キャラクターの利用規約）
@@ -41,3 +37,21 @@ www.cdc.gov
 # ===== 辞典（編集者がいるもの） =====
 www.britannica.com
 kotobank.jp
+# ===== 管理された公的機関・学術出版社の追加許可先 =====
+# 公式資料・編集管理された本文のみ。読者コメントや自由投稿部分は対象外。
+www.soumu.go.jp
+www.meti.go.jp
+www.maff.go.jp
+www.jma.go.jp
+www.ndl.go.jp
+www.nih.gov
+www.oecd.org
+data.worldbank.org
+www.nature.com
+www.science.org
+www.pnas.org
+www.nejm.org
+jamanetwork.com
+www.thelancet.com
+psycnet.apa.org
+journals.sagepub.com

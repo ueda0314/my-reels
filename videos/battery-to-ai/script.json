@@ -1,0 +1,581 @@
+{
+  "template": "explain",
+  "title": "乾電池を何本集めれば、AIを動かせる？",
+  "set": "stage",
+  "voice": {
+    "speed": 1.22
+  },
+  "bgm": "none",
+  "scenes": [
+    {
+      "id": "hook",
+      "say": "乾電池を何本集めたら、巨大なAIを動かせる？",
+      "head": [
+        "乾電池が増えると",
+        "何が動く？"
+      ],
+      "hl": 1,
+      "cam": [
+        "near",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "battery",
+          "at": "center",
+          "on": 0,
+          "size": 2.1
+        },
+        {
+          "do": "shake",
+          "item": "battery",
+          "on": 1.5
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "say": "まずは乾電池一本、1.5ボルト。身近な壁掛け時計の電圧です。",
+      "head": [
+        "一本の乾電池",
+        "1.5V｜時計"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 1,
+          "per": 1,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "clock",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "clock",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "alarm",
+      "say": "六本で9ボルト。火災警報器にも使われる電圧。",
+      "head": [
+        "六本",
+        "9V｜火災警報器"
+      ],
+      "hl": 1,
+      "cam": [
+        "left",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 6,
+          "per": 3,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "alarm",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "alarm",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "car",
+      "say": "八本で12ボルト。車のバッテリーと同じ電圧になりました。",
+      "head": [
+        "八本",
+        "12V｜車"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 8,
+          "per": 4,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "car",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "car",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "microwave",
+      "say": "約六十七本。100ボルト級、電子レンジの家庭用コンセントと同じ。",
+      "head": [
+        "約六十七本",
+        "100V｜電子レンジ"
+      ],
+      "hl": 1,
+      "cam": [
+        "high",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 20,
+          "per": 5,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "microwave",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "microwave",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "ih",
+      "say": "約百三十四本集めると200ボルト級。ビルトインのIHヒーターの電源です。",
+      "head": [
+        "約百三十四本",
+        "200V｜IH"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 30,
+          "per": 6,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "ih",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "ih",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "ev",
+      "say": "約二百六十七本で400ボルト級。電気自動車の高電圧バッテリー。",
+      "head": [
+        "約二百六十七本",
+        "400V｜EV"
+      ],
+      "hl": 1,
+      "cam": [
+        "left",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 36,
+          "per": 6,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "ev",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "ev",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "subway",
+      "say": "五百本で750ボルト。地下鉄の電車に使われる電圧です。",
+      "head": [
+        "五百本",
+        "750V｜地下鉄"
+      ],
+      "hl": 1,
+      "cam": [
+        "high",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 48,
+          "per": 8,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "subway",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "subway",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "commuter",
+      "say": "千本で1,500ボルト。通勤電車の架線電圧に到達しました。",
+      "head": [
+        "千本",
+        "1,500V｜通勤電車"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "right"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 56,
+          "per": 8,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "commuter",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "commuter",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "bullet",
+      "say": "約一万六千七百本で25,000ボルト級。東海道新幹線の電圧に匹敵します。",
+      "head": [
+        "約一万六千七百本",
+        "25,000V｜新幹線"
+      ],
+      "hl": 1,
+      "cam": [
+        "high",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 64,
+          "per": 8,
+          "at": "left",
+          "size": 0.56,
+          "step": 0.18,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "show",
+          "item": "bullet",
+          "at": "right",
+          "on": 1,
+          "size": 1.05
+        },
+        {
+          "do": "shake",
+          "item": "bullet",
+          "on": 3.3
+        }
+      ],
+      "pad": 0.35
+    },
+    {
+      "id": "predict",
+      "say": "ではAIは？ここからは電圧ではなく、使うエネルギーの量で比べよう。",
+      "head": [
+        "ここからAI",
+        "電力量で比較"
+      ],
+      "hl": 1,
+      "cam": [
+        "near",
+        "front"
+      ],
+      "acts": [
+        {
+          "do": "show",
+          "item": "rack",
+          "at": "center",
+          "on": 0,
+          "size": 2
+        },
+        {
+          "do": "shake",
+          "item": "rack",
+          "on": 2.6
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "say": "コロッサスはAIチップ二十万個。研究による推計ピークは300メガワット。",
+      "head": [
+        "コロッサス",
+        "300MW"
+      ],
+      "hl": 1,
+      "cam": [
+        "front",
+        "high"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "rack",
+          "n": 24,
+          "per": 6,
+          "size": 0.8,
+          "step": 0.3,
+          "gap": 0.08,
+          "on": 0
+        },
+        {
+          "do": "confetti",
+          "on": 3.3
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "say": "この電力で稼働し続けると、わずか一秒で乾電池約三万七千本分。",
+      "head": [
+        "一秒で",
+        "約三万七千本分"
+      ],
+      "hl": 1,
+      "hlOn": "三万七千本",
+      "cam": [
+        "near",
+        "far"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 64,
+          "per": 8,
+          "at": "center",
+          "size": 0.66,
+          "step": 0.2,
+          "gap": 0.045,
+          "on": 0
+        },
+        {
+          "do": "confetti",
+          "on": 3.4
+        }
+      ]
+    },
+    {
+      "id": "hour",
+      "say": "一時間なら、なんと約一億三千三百三十三万本分。",
+      "head": [
+        "一時間で",
+        "約一億三千万本分"
+      ],
+      "hl": 1,
+      "hlOn": "約一億",
+      "cam": [
+        "front",
+        "high"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 100,
+          "per": 10,
+          "at": "center",
+          "size": 0.5,
+          "step": 0.19,
+          "gap": 0.035,
+          "on": 0
+        },
+        {
+          "do": "confetti",
+          "on": 3.2
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "say": "そして一日で、約三十二億本分。これが巨大AIが必要とするエネルギーの規模です。",
+      "head": [
+        "一日で",
+        "約三十二億本分"
+      ],
+      "hl": 1,
+      "hlOn": "三十二億",
+      "cam": [
+        "near",
+        "far"
+      ],
+      "acts": [
+        {
+          "do": "grid",
+          "item": "battery",
+          "id": "cells",
+          "n": 144,
+          "per": 12,
+          "at": "center",
+          "size": 0.43,
+          "step": 0.17,
+          "gap": 0.025,
+          "on": 0
+        },
+        {
+          "do": "confetti",
+          "on": 4.4
+        }
+      ],
+      "pad": 0.6
+    }
+  ],
+  "citation": {
+    "say": "電圧の比較と、ピーク電力での電力量換算です。",
+    "text": "経産省・Pilz et al.・電池規格例",
+    "note": "電池1本=公称1.5V×1.5Ah相当。換算のみ。実際の接続・稼働実験ではない。",
+    "urls": [
+      "https://www.jstage.jst.go.jp/article/itej1978/33/5/33_5_395/_pdf",
+      "https://www.meti.go.jp/shingikai/mono_info_service/charging_infrastructure/pdf/007_03_00.pdf",
+      "https://www.meti.go.jp/policy/consumer/seian/denan/kaishaku/taishou_hitaishou/20080421/hood_shuunou_ih_cooking_heater_sys.pdf",
+      "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/01sdv_wg/pdf/r6dx01sdv3.pdf",
+      "https://www.meti.go.jp/meti_lib/report/2021FY/000216.pdf",
+      "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/dengikaishakukaisetsu.pdf",
+      "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/260718-25.pdf",
+      "https://arxiv.org/html/2504.16026v1"
+    ]
+  },
+  "caption": "乾電池を何本集めれば、AIを動かせる？\n電圧は公称値で比較（直流・交流や電流は別）。AIはColossusの推計ピーク300MWが持続すると仮定。乾電池1本は1.5V×1.5Ah=2.25Whと概算。電池の実容量は負荷等により異なります。電池の多数接続は危険です。",
+  "hashtags": [
+    "電池",
+    "AI",
+    "科学"
+  ],
+  "thumb": {
+    "q": [
+      "乾電池を増やすと",
+      "AIは動く？"
+    ],
+    "t": 1,
+    "tag": "電池の科学",
+    "stamp": "何本？"
+  }
+}
